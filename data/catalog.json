@@ -1,7 +1,7 @@
 {
   "_sample": false,
   "_sample_columns": [],
-  "_synced_at": "2026-11-30T23:53:50+00:00",
+  "_synced_at": "2026-12-02T08:22:56+00:00",
   "_sync": {
     "listings": "ok (32 listings)",
     "catalog": "ok (31 ASINs)",
@@ -47,7 +47,7 @@
       "last_cogs": 20.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 59.99,
-      "amazon_fees": 24.88,
+      "amazon_fees": 25.57,
       "fees_source": "realized"
     },
     {
@@ -180,7 +180,7 @@
       "last_cogs": 90.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 138.01,
-      "amazon_fees": 16.04,
+      "amazon_fees": 17.03,
       "fees_source": "realized"
     },
     {
@@ -213,7 +213,7 @@
       "last_cogs": 21.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 109.99,
-      "amazon_fees": 40.26,
+      "amazon_fees": 40.27,
       "fees_source": "realized"
     },
     {
@@ -230,7 +230,7 @@
       "last_cogs": null,
       "cogs_date": null,
       "amazon_price": 29.99,
-      "amazon_fees": 4.61,
+      "amazon_fees": 4.72,
       "fees_source": "realized"
     },
     {
@@ -311,7 +311,7 @@
       "last_cogs": null,
       "cogs_date": null,
       "amazon_price": 39.99,
-      "amazon_fees": 3.0,
+      "amazon_fees": 6.0,
       "fees_source": "realized"
     },
     {
@@ -360,7 +360,7 @@
       "last_cogs": 25.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 69.99,
-      "amazon_fees": 10.12,
+      "amazon_fees": 10.5,
       "fees_source": "realized"
     },
     {
@@ -410,7 +410,7 @@
       "last_cogs": 25.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 69.99,
-      "amazon_fees": 9.88,
+      "amazon_fees": 10.5,
       "fees_source": "realized"
     },
     {
@@ -504,12 +504,12 @@
         "BUYABLE",
         "DISCOVERABLE"
       ],
-      "amazon_qty": 107,
+      "amazon_qty": 105,
       "warehouse_qty": null,
       "last_cogs": 5.5,
       "cogs_date": "2026-11-16",
       "amazon_price": 29.99,
-      "amazon_fees": 16.53,
+      "amazon_fees": 18.14,
       "fees_source": "realized"
     },
     {
@@ -537,12 +537,12 @@
         "BUYABLE",
         "DISCOVERABLE"
       ],
-      "amazon_qty": 217,
+      "amazon_qty": 215,
       "warehouse_qty": null,
       "last_cogs": 4.6,
       "cogs_date": "2026-11-16",
       "amazon_price": 24.99,
-      "amazon_fees": 24.0,
+      "amazon_fees": 24.7,
       "fees_source": "realized"
     }
   ]
