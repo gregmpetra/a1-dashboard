@@ -251,6 +251,15 @@
   .err { font-size: 12px; font-weight: 600; color: var(--red); }
   .err::before { content: "Error: "; }
   .warn { font-size: 12px; font-weight: 600; color: var(--amber); background: var(--amber-bg); border-radius: 6px; padding: 6px 9px; }
+  /* Inventory tab: AWD alert banner, 5-up KPI strip, AWD replenishment note */
+  .awd-alert { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--brand-gold);
+               border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin-bottom: 14px; }
+  .awd-alert h3 { font-size: 18px; margin-bottom: 6px; }
+  .awd-alert p { font-size: 14px; margin: 4px 0 0; }
+  .awd-alert .awd-goal { color: var(--text); font-weight: 600; }
+  .awd-alert .awd-honest { color: var(--muted); font-size: 12px; }
+  .kpi5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .awd-note { font-size: 12px; font-weight: 600; color: var(--blue); background: var(--blue-bg); border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; }
   .warn::before { content: "Warning: "; }
   .okline { font-size: 12px; font-weight: 600; color: var(--green); }
   .counter { font-size: 11px; color: var(--muted); text-align: right; }
@@ -358,8 +367,8 @@
     <button class="tab" data-tab="profitability" onclick="switchTab('profitability')">Profitability</button>
     <button class="tab" data-tab="fbm" onclick="switchTab('fbm')">FBM Profitability</button>
     <button class="tab" data-tab="accounting" onclick="switchTab('accounting')">Accounting</button>
-    <button class="tab" data-tab="inventory" onclick="switchTab('inventory')">Inventory</button>
-    <button class="tab" data-tab="catalog" onclick="switchTab('catalog')">Amazon Catalog</button>
+    <!-- Old FBA-only Inventory tab hidden: its panel and code stay; the catalog tab is now "Inventory" -->
+    <button class="tab" data-tab="catalog" onclick="switchTab('catalog')">Inventory</button>
     <button class="tab" data-tab="opportunities" onclick="switchTab('opportunities')">Opportunities</button>
   </div>
 
@@ -905,13 +914,21 @@
     </div>
   </div>
 
-  <!-- ============ TAB 7: AMAZON CATALOG ============ -->
+  <!-- ============ TAB 7: INVENTORY (Amazon, AWD and warehouse) ============ -->
   <div class="tab-panel" id="tab-catalog">
-    <div class="sl">Amazon catalog <span class="sample-tag" data-sample="any">Sample data</span> <span class="neu" id="cat-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
+    <div class="sl">Inventory · Amazon, AWD and warehouse <span class="sample-tag" data-sample="any">Sample data</span> <span class="neu" id="cat-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
 
-    <div class="kpi4">
+    <div class="awd-alert" role="status" aria-live="polite">
+      <h3>User will be notified when under 90 day supply in AWD - should trigger order from China</h3>
+      <p id="awd-alert-list">—</p>
+      <p class="awd-goal">Goal: keep stock flowing China → AWD → FBA automatically, so the warehouse team ships to Amazon as little as possible.</p>
+      <p class="awd-honest">Today this flag shows here; email/Teams alerts arrive with the next build.</p>
+    </div>
+
+    <div class="kpi5">
       <div class="kpi"><div class="kl">Live listings <span class="sample-tag" data-sample="listing">Sample data</span></div><div class="kv" id="cat-live">—</div><div class="kd neu" id="cat-live-sub">—</div></div>
       <div class="kpi"><div class="kl">Units at Amazon</div><div class="kv" id="cat-amz-units">—</div><div class="kd neu">FBA fulfillable (SP-API)</div></div>
+      <div class="kpi"><div class="kl">Units in AWD <span class="sample-tag" data-sample="awd">Sample data</span></div><div class="kv" id="cat-awd-units">—</div><div class="kd neu" id="cat-awd-sub">—</div></div>
       <div class="kpi"><div class="kl">Available in warehouses <span class="sample-tag" data-sample="sage">Sample data</span></div><div class="kv" id="cat-wh-units">—</div><div class="kd neu" id="cat-wh-sub">Sage not connected</div></div>
       <div class="kpi"><div class="kl">Blended GPM <span class="sample-tag" data-sample="margin">Sample data</span></div><div class="kv" id="cat-gpm">—</div><div class="kd neu" id="cat-gpm-sub">—</div></div>
     </div>
@@ -919,13 +936,15 @@
     <div class="card" style="margin-bottom:14px;">
       <h3>Listings</h3>
       <div class="cs">Net value = Amazon price − Amazon fees − last cost. GPM = net value ÷ Amazon price. No cost on file shows "-". Low stock = under 45 days of cover or under 10 units.</div>
-      <div class="table-wrap"><table class="sku-table wide" id="cat-table" style="min-width:1420px">
+      <div class="table-wrap"><table class="sku-table wide" id="cat-table" style="min-width:1640px">
         <thead>
           <tr>
             <th class="l"><span class="sr-only">Image</span></th>
             <th class="l">Title <span class="sample-tag" data-sample="title">Sample data</span></th>
             <th class="l">SKU</th>
             <th>Qty in Amazon</th>
+            <th>AWD <span class="sample-tag" data-sample="awd">Sample data</span></th>
+            <th>Days supply <span class="sample-tag" data-sample="awd">Sample data</span></th>
             <th>Warehouse on hand <span class="sample-tag" data-sample="sage">Sample data</span></th>
             <th>Available <span class="sample-tag" data-sample="sage">Sample data</span></th>
             <th>On order <span class="sample-tag" data-sample="sage">Sample data</span></th>
@@ -938,9 +957,9 @@
             <th>Shipment</th>
           </tr>
         </thead>
-        <tbody id="cat-tbody"><tr><td colspan="14" class="l neu">Loading…</td></tr></tbody>
+        <tbody id="cat-tbody"><tr><td colspan="16" class="l neu">Loading…</td></tr></tbody>
       </table></div>
-      <div class="cs" style="margin:12px 0 0;">Warehouse columns come from Sage: on hand, available (on hand minus stock committed to orders), quantity on open purchase orders and the expected arrival. Amazon fees: realized per-unit fees (FBA + referral ÷ units) where the SKU has sales; "Est." = Product Fees API estimate at the current price; "Sample" = placeholder.</div>
+      <div class="cs" style="margin:12px 0 0;">AWD = units in Amazon Warehousing &amp; Distribution available to replenish FBA. Days supply = units ÷ average daily sales: AWD days on top, AWD + FBA days underneath. Under 90 days in AWD is the signal to order from China. Warehouse columns come from Sage: on hand, available (on hand minus stock committed to orders), quantity on open purchase orders and the expected arrival. Amazon fees: realized per-unit fees (FBA + referral ÷ units) where the SKU has sales; "Est." = Product Fees API estimate at the current price; "Sample" = placeholder.</div>
     </div>
 
     <div class="card" style="margin-bottom:14px;">
@@ -2870,11 +2889,15 @@ async function renderCatalogTab() {
   const tbody = document.getElementById('cat-tbody');
   let cat;
   try { cat = await loadJson('data/catalog.json'); }
-  catch (e) { tbody.innerHTML = `<tr><td colspan="14" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
+  catch (e) { tbody.innerHTML = `<tr><td colspan="16" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
   let sage = { rows: [] };
   try { sage = await loadJson('data/sage_inventory.json'); } catch (e) { sage = { rows: [] }; }
   sageRows = Object.fromEntries((sage.rows || []).map(s => [s.sku, s]));
   sageIsSample = !!sage._sample;
+  let awd = { rows: [] };
+  try { awd = await loadJson('data/awd_inventory.json'); } catch (e) { awd = { rows: [] }; }
+  awdRows = Object.fromEntries((awd.rows || []).map(a => [a.sku, a]));
+  awdIsSample = !!awd._sample;
 
   const rows = (cat.rows || []).slice();
 
@@ -2884,6 +2907,7 @@ async function renderCatalogTab() {
     : cat._sample ? ['listing', 'title', 'warehouse', 'cost', 'price'] : []);
   if (sampleCols.has('cost') || sampleCols.has('price') || rows.some(r => r.fees_source === 'sample')) sampleCols.add('margin');
   if (sageIsSample) sampleCols.add('sage');
+  if (awdIsSample) sampleCols.add('awd');
   document.querySelectorAll('#tab-catalog [data-sample]').forEach(el => {
     const col = el.dataset.sample;
     el.style.display = (col === 'any' ? sampleCols.size > 0 : sampleCols.has(col)) ? '' : 'none';
@@ -2907,6 +2931,28 @@ async function renderCatalogTab() {
   safeSet('cat-wh-sub', whKnown ? `${whOnHand.toLocaleString()} on hand · ${whOnOrder.toLocaleString()} on order` : 'Sage not connected');
   safeSet('cat-gpm', priceSum > 0 ? (netSum / priceSum * 100).toFixed(1) + '%' : '-');
   safeSet('cat-gpm-sub', `${costed} of ${rows.length} SKUs have a cost on file`);
+
+  // AWD: units, days of supply, and the under-90-day China reorder flag
+  const awdKnown = Object.keys(awdRows).length > 0;
+  let awdUnits = 0, awdInbound = 0;
+  const under = [];
+  rows.forEach(r => {
+    const a = awdRows[r.sku];
+    if (!a) return;
+    awdUnits += a.awd_available || 0; awdInbound += a.awd_inbound || 0;
+    const ds = daysSupply(r);
+    if (ds.awd != null && ds.awd < AWD_REORDER_DAYS) under.push({ sku: r.sku, days: ds.awd });
+  });
+  under.sort((x, y) => x.days - y.days);
+  safeSet('cat-awd-units', awdKnown ? awdUnits.toLocaleString() : '-');
+  safeSet('cat-awd-sub', awdKnown
+    ? `${under.length} SKU${under.length === 1 ? '' : 's'} under ${AWD_REORDER_DAYS} days${awdInbound ? ` · ${awdInbound.toLocaleString()} inbound` : ''}`
+    : 'AWD not synced yet');
+  const al = document.getElementById('awd-alert-list');
+  if (al) al.innerHTML = !awdKnown ? 'AWD stock has not synced yet.'
+    : under.length ? `<strong>${under.length} SKU${under.length === 1 ? '' : 's'} under ${AWD_REORDER_DAYS} days in AWD now:</strong> ` +
+        under.map(u => `${esc(u.sku)} (${Math.round(u.days)} days)`).join(', ') + '.'
+    : 'No SKUs under 90 days right now.';
 
   // Highest Amazon stock first, then SKU
   rows.sort((a, b) => (b.amazon_qty || 0) - (a.amazon_qty || 0) || String(a.sku).localeCompare(b.sku));
@@ -2938,6 +2984,7 @@ async function renderCatalogTab() {
       <td class="l" style="max-width:260px"><span class="sku-name">${esc(r.title || r.sku)}</span>${statusNote}</td>
       <td class="l nw">${esc(r.sku)}${r.asin ? '<div class="sku-sub">' + esc(r.asin) + '</div>' : ''}</td>
       <td><strong>${(r.amazon_qty || 0).toLocaleString()}</strong><div class="sku-sub">${stockLabel(r)}</div></td>
+      ${awdCells(r)}
       ${sageCells(sageRows[r.sku])}
       <td>${cost}</td>
       <td>${money2(r.amazon_price)}</td>
@@ -2946,11 +2993,41 @@ async function renderCatalogTab() {
       <td style="min-width:80px">${gpmCell}</td>
       <td style="white-space:nowrap">${shipmentCell(r)}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="14" class="l neu">No listings in data/catalog.json</td></tr>';
+  }).join('') || '<tr><td colspan="16" class="l neu">No listings in data/catalog.json</td></tr>';
   catalogRows = Object.fromEntries(rows.map(r => [r.sku, r]));
   renderShipmentDraft();
 }
 let catalogRows = {};
+// AWD stock (data/awd_inventory.json; written by catalog_sync.py, sample until the first AWD sync)
+let awdRows = {};
+let awdIsSample = false;
+const AWD_REORDER_DAYS = 90;
+function dailyRateFor(sku) {
+  const inv = globalData && globalData.inventory && globalData.inventory[sku];
+  return inv && inv.daily_rate > 0 ? inv.daily_rate : 0;
+}
+function daysSupply(r) {
+  const rate = dailyRateFor(r.sku);
+  const a = awdRows[r.sku];
+  if (!rate) return { awd: null, total: null };
+  const awdAvail = a ? (a.awd_available || 0) : 0;
+  return { awd: a ? awdAvail / rate : null, total: ((r.amazon_qty || 0) + awdAvail) / rate };
+}
+function awdCells(r) {
+  const a = awdRows[r.sku];
+  const awdCell = a
+    ? `<strong>${(a.awd_available || 0).toLocaleString()}</strong>${a.awd_inbound ? `<div class="sku-sub">+${a.awd_inbound.toLocaleString()} inbound</div>` : ''}`
+    : '-';
+  const ds = daysSupply(r);
+  let dsCell = '—<div class="sku-sub">No recent sales</div>';
+  if (ds.total != null) {
+    const awdTxt = ds.awd != null ? `${Math.round(ds.awd)} days AWD` : 'No AWD stock';
+    const flag = ds.awd != null && ds.awd < AWD_REORDER_DAYS
+      ? `<div class="sku-sub"><span class="pill pill-r">Under 90 days · order from China</span></div>` : '';
+    dsCell = `<strong>${esc(awdTxt)}</strong><div class="sku-sub">${Math.round(ds.total)} days AWD + FBA</div>${flag}`;
+  }
+  return `<td>${awdCell}</td><td class="nw">${dsCell}</td>`;
+}
 // Sage warehouse stock (data/sage_inventory.json; sample until the Sage integration exists)
 let sageRows = {};
 let sageIsSample = false;
@@ -3393,7 +3470,7 @@ function downloadText(filename, text, type) {
 }
 function csvCell(v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 
-// ---- Shipment drafts (Amazon Catalog tab) ----
+// ---- Shipment drafts (Inventory tab) ----
 const SHIPMENTS_KEY = 'a1.catalog.shipments.v2';
 const SHIP_SEQ_KEY = 'a1.catalog.shipmentSeq.v2';
 const SHIP_STATUSES = ['Draft', 'Ready to ship', 'Shipped'];
@@ -3459,8 +3536,14 @@ function swAvailCell(it) {
   return `<strong>${(sg.available || 0).toLocaleString()}</strong><div class="sku-sub">of ${(sg.on_hand || 0).toLocaleString()} on hand</div>${sg.available <= 0 ? next : ''}`;
 }
 function swAvailWarn(it) {
-  const sg = sageRows[it.sku];
   const n = parseInt(it.units, 10) || 0;
+  const a = awdRows[it.sku];
+  const awdNote = a && n > 0 && (a.awd_available || 0) >= n
+    ? `<div class="awd-note">AWD can replenish FBA for this SKU (${(a.awd_available || 0).toLocaleString()} in AWD) — consider an AWD replenishment instead of a warehouse shipment.</div>` : '';
+  return awdNote + swSageWarn(it, n);
+}
+function swSageWarn(it, n) {
+  const sg = sageRows[it.sku];
   if (!sg || n <= (sg.available || 0)) return '';
   const nextPo = sg.on_order > 0 && sg.eta ? ` Next PO${sg.po ? ' ' + esc(sg.po) : ''} (${sg.on_order.toLocaleString()} units) arrives ${esc(accDate(sg.eta))}.` : ' Nothing is on order in Sage.';
   return `<div class="warn">Warning: only ${(sg.available || 0).toLocaleString()} available in the warehouse; ${(sg.committed || 0).toLocaleString()} committed.${nextPo}</div>`;
@@ -3512,7 +3595,7 @@ function swBack() { SW.errs = {}; SW.step = Math.max(0, SW.step - 1); renderShip
 function swCarrierLabel(c) { return { spd: 'Amazon Partnered Carrier (UPS)', own: 'Own carrier', ltl: 'LTL freight' }[c] || c; }
 function renderShipWizard(focusSel) {
   const e = SW.errs, total = swTotalUnits();
-  const head = modalHead('Amazon Catalog · Setup Shipment', SW.created ? 'Shipment draft created' : 'Create FBA shipment', SW.created ? null : SW_STEPS, SW.step);
+  const head = modalHead('Inventory · Setup Shipment', SW.created ? 'Shipment draft created' : 'Create FBA shipment', SW.created ? null : SW_STEPS, SW.step);
   let body = '', foot = '';
   if (SW.created) {
     const d = SW.created;
@@ -3658,7 +3741,7 @@ function deleteShipment(id) {
 }
 // ---- FBA shipping guide (tutorial) and all-drafts download ----
 const FBA_GUIDE = [
-  ['Check what is free to ship', 'Inventory manager', 'Look at Available and Est. arrival on the Amazon Catalog tab. Stock committed to other orders in Sage cannot go to Amazon.'],
+  ['Check what is free to ship', 'Inventory manager', 'Look at Available and Est. arrival on the Inventory tab. Stock committed to other orders in Sage cannot go to Amazon.'],
   ['Create the draft in the dashboard', 'Warehouse team', 'Use Setup Shipment on each SKU: units, boxes, weights and carrier in one place, with a draft ID to track it.'],
   ['Create the shipment in Seller Central', 'Warehouse team', 'Send to Amazon → create a new shipment using the draft’s SKUs, quantities and box details. Amazon chooses the fulfillment center.'],
   ['Prep and label every unit', 'Warehouse team', 'FNSKU label on every unit unless Amazon labels for us; poly-bag or bubble-wrap where Amazon requires it; expiry dates on dated items.'],
@@ -3670,7 +3753,7 @@ const FBA_GUIDE = [
 ];
 const FBA_GUIDE_NOTE = 'Amazon changes its shipping and prep rules; confirm details in Seller Central Help before relying on them.';
 function fbaGuideHtml(fromWizard) {
-  return modalHead('Amazon Catalog · Warehouse team', 'How to ship to Amazon FBA', null, 0) +
+  return modalHead('Inventory · Warehouse team', 'How to ship to Amazon FBA', null, 0) +
     `<div class="modal-body"><ol class="guide-steps">${FBA_GUIDE.map((g, i) => `<li><span class="gs-n" aria-hidden="true">${i + 1}</span><div><strong>${esc(g[0])}</strong> <span class="pill pill-b">${esc(g[1])}</span><div class="hint" style="margin-top:3px">${esc(g[2])}</div></div></li>`).join('')}</ol>
     <p class="hint" style="margin-top:12px">${esc(FBA_GUIDE_NOTE)}</p></div>` +
     modalFoot('', `<button type="button" class="filter-btn" onclick="downloadFbaChecklist()">Download checklist (.txt)</button>` +

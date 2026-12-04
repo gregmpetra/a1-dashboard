@@ -30,12 +30,14 @@ SELLER_ID = os.environ.get('A1_SPAPI_SELLER_ID', '').strip()
 API = 'https://sellingpartnerapi-na.amazon.com'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CATALOG_PATH = os.path.join(ROOT, 'data', 'catalog.json')
+AWD_PATH = os.path.join(ROOT, 'data', 'awd_inventory.json')
 
 # SP-API developer roles each call needs (Developer Central > app > Edit App).
 ROLE_FOR_API = {
     'listings': 'Product Listing',
     'catalog':  'Product Listing',
     'fees':     'Pricing',
+    'awd':      'Amazon Warehousing and Distribution',
 }
 
 
@@ -193,6 +195,31 @@ def fetch_fee_estimates(token, listings):
     return out
 
 
+# ── AWD inventory (Amazon Warehousing & Distribution) ─────────────────────
+def fetch_awd_inventory(token):
+    """[{sku, awd_on_hand, awd_inbound, awd_available, awd_reserved}] from the AWD API."""
+    params = {'details': 'SHOW', 'maxResults': 200}
+    out = []
+    while True:
+        data = call(token, 'GET', '/awd/2024-05-09/inventory', 'awd', params=params)
+        for it in data.get('inventory', []) or []:
+            det = it.get('inventoryDetails') or {}
+            if not it.get('sku'):
+                continue
+            out.append({
+                'sku': it['sku'],
+                'awd_on_hand': int(it.get('totalOnhandQuantity') or 0),
+                'awd_inbound': int(it.get('totalInboundQuantity') or 0),
+                'awd_available': int(det.get('availableDistributableQuantity') or 0),
+                'awd_reserved': int(det.get('reservedDistributableQuantity') or 0),
+            })
+        next_token = data.get('nextToken')
+        if not next_token:
+            return out
+        params = {**params, 'nextToken': next_token}
+        time.sleep(0.5)
+
+
 # ── Build ──────────────────────────────────────────────────────────────────
 def realized_fees(data_json):
     sb = data_json.get('sku_breakdown') or {}
@@ -264,6 +291,20 @@ def run():
             print(f'  ✗ Product Fees failed: {status["fees"]}')
     else:
         status['fees'] = 'not needed'
+
+    # AWD stock: optional, written to its own file only when the call succeeds
+    print('Pulling AWD inventory...')
+    try:
+        awd_rows = fetch_awd_inventory(token)
+        with open(AWD_PATH, 'w') as f:
+            json.dump({'_sample': False,
+                       '_synced_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                       'rows': awd_rows}, f, indent=2)
+        status['awd'] = f'ok ({len(awd_rows)} SKUs)'
+        print(f'  ✓ {len(awd_rows)} AWD SKUs')
+    except Exception as e:
+        status['awd'] = describe_error(e)
+        print(f'  ✗ AWD inventory failed: {status["awd"]} — data/awd_inventory.json left unchanged')
 
     rows = []
     for l in sorted(listings, key=lambda x: x['sku']):
