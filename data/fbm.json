@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-03T13:01:22+00:00",
+  "_generated_at": "2026-12-04T19:32:09+00:00",
   "_notes": "Settled = financial events with no FBA fee; pending = this month's MFN orders not yet settled (referral fee estimated). Refunds not included.",
   "shipping_report": {
     "files": [],
@@ -8,6 +8,25 @@
     "matched_orders": 0
   },
   "orders": [
+    {
+      "order_id": "113-2410440-7520222",
+      "date": "2026-12-03",
+      "month": "2026-12",
+      "status": "pending",
+      "skus": {
+        "MC7072": 2
+      },
+      "units": 2,
+      "sales": 276.02,
+      "referral_fee": 39.15,
+      "referral_estimated": true,
+      "cogs": 180.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 56.87,
+      "complete": false
+    },
     {
       "order_id": "114-9920484-6524269",
       "date": "2026-12-02",
@@ -18,13 +37,13 @@
       },
       "units": 2,
       "sales": 276.02,
-      "referral_fee": 39.12,
+      "referral_fee": 39.15,
       "referral_estimated": true,
       "cogs": 180.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 56.9,
+      "profit": 56.87,
       "complete": false
     },
     {
@@ -58,13 +77,13 @@
       },
       "units": 6,
       "sales": 828.06,
-      "referral_fee": 117.37,
+      "referral_fee": 117.45,
       "referral_estimated": true,
       "cogs": 540.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 170.69,
+      "profit": 170.61,
       "complete": false
     },
     {
@@ -98,13 +117,13 @@
       },
       "units": 1,
       "sales": 138.01,
-      "referral_fee": 19.56,
+      "referral_fee": 19.58,
       "referral_estimated": true,
       "cogs": 90.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 28.45,
+      "profit": 28.43,
       "complete": false
     },
     {
@@ -117,13 +136,13 @@
       },
       "units": 1,
       "sales": 138.01,
-      "referral_fee": 19.56,
+      "referral_fee": 19.58,
       "referral_estimated": true,
       "cogs": 90.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 28.45,
+      "profit": 28.43,
       "complete": false
     },
     {
@@ -136,13 +155,13 @@
       },
       "units": 3,
       "sales": 414.03,
-      "referral_fee": 58.68,
+      "referral_fee": 58.73,
       "referral_estimated": true,
       "cogs": 270.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 85.35,
+      "profit": 85.3,
       "complete": false
     },
     {
@@ -155,13 +174,13 @@
       },
       "units": 2,
       "sales": 276.02,
-      "referral_fee": 39.12,
+      "referral_fee": 39.15,
       "referral_estimated": true,
       "cogs": 180.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 56.9,
+      "profit": 56.87,
       "complete": false
     },
     {
@@ -174,13 +193,374 @@
       },
       "units": 10,
       "sales": 1380.1,
-      "referral_fee": 195.61,
+      "referral_fee": 195.75,
       "referral_estimated": true,
       "cogs": 900.0,
       "cogs_missing": [],
       "shipping_fee": null,
       "shipment_numbers": [],
-      "profit": 284.49,
+      "profit": 284.35,
+      "complete": false
+    },
+    {
+      "order_id": "114-6127240-6641804",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "114-1560048-7941812",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "114-0653640-4704202",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "113-7878671-5029003",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "113-5566266-4660215",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "113-4207468-6429040",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 2
+      },
+      "units": 2,
+      "sales": 259.98,
+      "referral_fee": 39.0,
+      "referral_estimated": false,
+      "cogs": 180.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 40.98,
+      "complete": false
+    },
+    {
+      "order_id": "113-3909342-5534647",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "113-1469547-8762602",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 2
+      },
+      "units": 2,
+      "sales": 259.98,
+      "referral_fee": 39.0,
+      "referral_estimated": false,
+      "cogs": 180.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 40.98,
+      "complete": false
+    },
+    {
+      "order_id": "113-1256409-1613803",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "112-5975672-2940241",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "112-4296105-9469825",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "112-3220058-9833037",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 2
+      },
+      "units": 2,
+      "sales": 259.98,
+      "referral_fee": 39.0,
+      "referral_estimated": false,
+      "cogs": 180.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 40.98,
+      "complete": false
+    },
+    {
+      "order_id": "111-6810109-4529804",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 6
+      },
+      "units": 6,
+      "sales": 779.94,
+      "referral_fee": 117.0,
+      "referral_estimated": false,
+      "cogs": 540.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 122.94,
+      "complete": false
+    },
+    {
+      "order_id": "111-6417726-6144222",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 2
+      },
+      "units": 2,
+      "sales": 259.98,
+      "referral_fee": 39.0,
+      "referral_estimated": false,
+      "cogs": 180.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 40.98,
+      "complete": false
+    },
+    {
+      "order_id": "111-4754852-0309016",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "OC100": 1
+      },
+      "units": 1,
+      "sales": 69.99,
+      "referral_fee": 10.5,
+      "referral_estimated": false,
+      "cogs": 25.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 34.49,
+      "complete": false
+    },
+    {
+      "order_id": "111-2627005-6814662",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 10
+      },
+      "units": 10,
+      "sales": 1299.9,
+      "referral_fee": 195.0,
+      "referral_estimated": false,
+      "cogs": 900.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 204.9,
+      "complete": false
+    },
+    {
+      "order_id": "111-0815131-1893026",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 3
+      },
+      "units": 3,
+      "sales": 530.54,
+      "referral_fee": 58.5,
+      "referral_estimated": false,
+      "cogs": 270.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 202.04,
+      "complete": false
+    },
+    {
+      "order_id": "111-0407686-8353010",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
+      "complete": false
+    },
+    {
+      "order_id": "111-0135689-6769027",
+      "date": "2026-11-20",
+      "month": "2026-11",
+      "status": "settled",
+      "skus": {
+        "MC7072": 1
+      },
+      "units": 1,
+      "sales": 129.99,
+      "referral_fee": 19.5,
+      "referral_estimated": false,
+      "cogs": 90.0,
+      "cogs_missing": [],
+      "shipping_fee": null,
+      "shipment_numbers": [],
+      "profit": 20.49,
       "complete": false
     },
     {
