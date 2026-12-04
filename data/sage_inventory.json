@@ -1,0 +1,326 @@
+{
+    "_sample":  true,
+    "_note":  "SAMPLE warehouse stock until the Sage integration is connected. Fields mirror what Sage will provide: on hand, committed to orders, available, quantity on open purchase orders, expected arrival and PO number.",
+    "rows":  [
+                 {
+                     "sku":  "BLKGG90X90PLAT",
+                     "sage_item":  "A1-BLKGG90X90PLAT",
+                     "on_hand":  79,
+                     "committed":  79,
+                     "available":  0,
+                     "on_order":  100,
+                     "eta":  "2026-12-30",
+                     "po":  "PO-24810"
+                 },
+                 {
+                     "sku":  "FW8002PK",
+                     "sage_item":  "A1-FW8002PK",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  300,
+                     "eta":  "2027-01-06",
+                     "po":  "PO-24817"
+                 },
+                 {
+                     "sku":  "KITSTP180-30",
+                     "sage_item":  "A1-KITSTP180-30",
+                     "on_hand":  275,
+                     "committed":  15,
+                     "available":  260,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC5025",
+                     "sage_item":  "A1-MC5025",
+                     "on_hand":  76,
+                     "committed":  36,
+                     "available":  40,
+                     "on_order":  300,
+                     "eta":  "2027-01-06",
+                     "po":  "PO-24824"
+                 },
+                 {
+                     "sku":  "MC6048",
+                     "sage_item":  "A1-MC6048",
+                     "on_hand":  15,
+                     "committed":  4,
+                     "available":  11,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7065",
+                     "sage_item":  "A1-MC7065",
+                     "on_hand":  46,
+                     "committed":  46,
+                     "available":  0,
+                     "on_order":  200,
+                     "eta":  "2026-12-17",
+                     "po":  "PO-24831"
+                 },
+                 {
+                     "sku":  "MC7070",
+                     "sage_item":  "A1-MC7070",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  150,
+                     "eta":  "2027-01-07",
+                     "po":  "PO-24838"
+                 },
+                 {
+                     "sku":  "MC7070-6",
+                     "sage_item":  "A1-MC7070-6",
+                     "on_hand":  524,
+                     "committed":  24,
+                     "available":  500,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7071",
+                     "sage_item":  "A1-MC7071",
+                     "on_hand":  169,
+                     "committed":  39,
+                     "available":  130,
+                     "on_order":  300,
+                     "eta":  "2027-01-14",
+                     "po":  "PO-24845"
+                 },
+                 {
+                     "sku":  "MC7072",
+                     "sage_item":  "A1-MC7072",
+                     "on_hand":  13,
+                     "committed":  6,
+                     "available":  7,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7073",
+                     "sage_item":  "A1-MC7073",
+                     "on_hand":  75,
+                     "committed":  75,
+                     "available":  0,
+                     "on_order":  150,
+                     "eta":  "2026-12-26",
+                     "po":  "PO-24852"
+                 },
+                 {
+                     "sku":  "MC7090",
+                     "sage_item":  "A1-MC7090",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  250,
+                     "eta":  "2027-01-09",
+                     "po":  "PO-24859"
+                 },
+                 {
+                     "sku":  "MC7095",
+                     "sage_item":  "A1-MC7095",
+                     "on_hand":  355,
+                     "committed":  15,
+                     "available":  340,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7098",
+                     "sage_item":  "A1-MC7098",
+                     "on_hand":  118,
+                     "committed":  48,
+                     "available":  70,
+                     "on_order":  300,
+                     "eta":  "2027-01-08",
+                     "po":  "PO-24866"
+                 },
+                 {
+                     "sku":  "MC7098-15",
+                     "sage_item":  "A1-MC7098-15",
+                     "on_hand":  17,
+                     "committed":  7,
+                     "available":  10,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7099-R",
+                     "sage_item":  "A1-MC7099-R",
+                     "on_hand":  44,
+                     "committed":  44,
+                     "available":  0,
+                     "on_order":  100,
+                     "eta":  "2026-12-15",
+                     "po":  "PO-24873"
+                 },
+                 {
+                     "sku":  "MC7206-A",
+                     "sage_item":  "A1-MC7206-A",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  250,
+                     "eta":  "2026-12-28",
+                     "po":  "PO-24880"
+                 },
+                 {
+                     "sku":  "MC7207",
+                     "sage_item":  "A1-MC7207",
+                     "on_hand":  400,
+                     "committed":  20,
+                     "available":  380,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "MC7208",
+                     "sage_item":  "A1-MC7208",
+                     "on_hand":  81,
+                     "committed":  41,
+                     "available":  40,
+                     "on_order":  200,
+                     "eta":  "2027-01-26",
+                     "po":  "PO-24887"
+                 },
+                 {
+                     "sku":  "MC7209",
+                     "sage_item":  "A1-MC7209",
+                     "on_hand":  15,
+                     "committed":  6,
+                     "available":  9,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "OC100",
+                     "sage_item":  "A1-OC100",
+                     "on_hand":  69,
+                     "committed":  69,
+                     "available":  0,
+                     "on_order":  100,
+                     "eta":  "2026-12-20",
+                     "po":  "PO-24894"
+                 },
+                 {
+                     "sku":  "OC100-G",
+                     "sage_item":  "A1-OC100-G",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  300,
+                     "eta":  "2027-01-14",
+                     "po":  "PO-24901"
+                 },
+                 {
+                     "sku":  "OC200",
+                     "sage_item":  "A1-OC200",
+                     "on_hand":  486,
+                     "committed":  26,
+                     "available":  460,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "OC300",
+                     "sage_item":  "A1-OC300",
+                     "on_hand":  167,
+                     "committed":  37,
+                     "available":  130,
+                     "on_order":  400,
+                     "eta":  "2027-01-22",
+                     "po":  "PO-24908"
+                 },
+                 {
+                     "sku":  "OC300-1",
+                     "sage_item":  "A1-OC300-1",
+                     "on_hand":  21,
+                     "committed":  6,
+                     "available":  15,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "OC600",
+                     "sage_item":  "A1-OC600",
+                     "on_hand":  74,
+                     "committed":  74,
+                     "available":  0,
+                     "on_order":  100,
+                     "eta":  "2026-12-25",
+                     "po":  "PO-24915"
+                 },
+                 {
+                     "sku":  "SCUPUPOLY72X72",
+                     "sage_item":  "A1-SCUPUPOLY72X72",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  250,
+                     "eta":  "2026-12-26",
+                     "po":  "PO-24922"
+                 },
+                 {
+                     "sku":  "TDASH12",
+                     "sage_item":  "A1-TDASH12",
+                     "on_hand":  342,
+                     "committed":  2,
+                     "available":  340,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "TDASH12-100",
+                     "sage_item":  "A1-TDASH12-100",
+                     "on_hand":  105,
+                     "committed":  35,
+                     "available":  70,
+                     "on_order":  200,
+                     "eta":  "2027-01-25",
+                     "po":  "PO-24929"
+                 },
+                 {
+                     "sku":  "WIPEMC7090-1",
+                     "sage_item":  "A1-WIPEMC7090-1",
+                     "on_hand":  16,
+                     "committed":  4,
+                     "available":  12,
+                     "on_order":  0,
+                     "eta":  null,
+                     "po":  null
+                 },
+                 {
+                     "sku":  "WIPEMC7098",
+                     "sage_item":  "A1-WIPEMC7098",
+                     "on_hand":  51,
+                     "committed":  51,
+                     "available":  0,
+                     "on_order":  200,
+                     "eta":  "2026-12-22",
+                     "po":  "PO-24936"
+                 },
+                 {
+                     "sku":  "WIPEMC7098-1",
+                     "sage_item":  "A1-WIPEMC7098-1",
+                     "on_hand":  0,
+                     "committed":  0,
+                     "available":  0,
+                     "on_order":  150,
+                     "eta":  "2027-01-05",
+                     "po":  "PO-24943"
+                 }
+             ]
+}

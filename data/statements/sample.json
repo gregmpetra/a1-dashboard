@@ -1,0 +1,594 @@
+{
+    "_sample":  true,
+    "_note":  "SAMPLE settlement statements for demonstration until statements_sync.py pulls real ones. bank_deposit/bank_date are sample bank figures.",
+    "statements":  [
+                       {
+                           "settlement_id":  "23456789019",
+                           "start":  "2026-11-06T07:00:00+00:00",
+                           "end":  "2026-11-20T07:00:00+00:00",
+                           "deposit_date":  "2026-11-22T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  20804.33,
+                           "buckets":  {
+                                           "sales":  31310.27,
+                                           "fees":  -9785.78,
+                                           "refunds":  -619.4,
+                                           "promotions":  -123.76,
+                                           "tax":  0,
+                                           "other":  23
+                                       },
+                           "difference":  0,
+                           "orders":  229,
+                           "bank_deposit":  20804.33,
+                           "bank_date":  "2026-11-23",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  30939
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  371.27
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  1887.28
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -1887.28
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -123.76
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -4640.85
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -5104.94
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -680.66
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  81.68
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -20.42
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Subscription Fee",
+                                             "amount":  -39.99
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  1840
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -1817
+                                         }
+                                     ]
+                       },
+                       {
+                           "settlement_id":  "23456789018",
+                           "start":  "2026-10-23T07:00:00+00:00",
+                           "end":  "2026-11-06T07:00:00+00:00",
+                           "deposit_date":  "2026-11-08T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  20969.18,
+                           "buckets":  {
+                                           "sales":  33436.85,
+                                           "fees":  -11150.78,
+                                           "refunds":  -781.73,
+                                           "promotions":  -132.16,
+                                           "tax":  0,
+                                           "other":  -403
+                                       },
+                           "difference":  0,
+                           "orders":  180,
+                           "bank_deposit":  20956.78,
+                           "bank_date":  "2026-11-09",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  33040.37
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  396.48
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  2015.46
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -2015.46
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -132.16
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -4956.06
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -5782.06
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -859.05
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  103.09
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -25.77
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Storage Fee",
+                                             "amount":  -412.66
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  1817
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -2220
+                                         }
+                                     ]
+                       },
+                       {
+                           "settlement_id":  "23456789017",
+                           "start":  "2026-10-09T07:00:00+00:00",
+                           "end":  "2026-10-23T07:00:00+00:00",
+                           "deposit_date":  "2026-10-25T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  22948.03,
+                           "buckets":  {
+                                           "sales":  35563.44,
+                                           "fees":  -11812.47,
+                                           "refunds":  -959.37,
+                                           "promotions":  -140.57,
+                                           "tax":  0,
+                                           "other":  297
+                                       },
+                           "difference":  0,
+                           "orders":  271,
+                           "bank_deposit":  22948.03,
+                           "bank_date":  "2026-10-26",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  35141.74
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  421.7
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  2143.65
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -2143.65
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -140.57
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -5271.26
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -6501.22
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -1054.25
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  126.51
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -31.63
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Subscription Fee",
+                                             "amount":  -39.99
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  2220
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -1923
+                                         }
+                                     ]
+                       },
+                       {
+                           "settlement_id":  "23456789016",
+                           "start":  "2026-09-25T07:00:00+00:00",
+                           "end":  "2026-10-09T07:00:00+00:00",
+                           "deposit_date":  "2026-10-11T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  24954.17,
+                           "buckets":  {
+                                           "sales":  37690.03,
+                                           "fees":  -11731.58,
+                                           "refunds":  -1152.31,
+                                           "promotions":  -148.97,
+                                           "tax":  0,
+                                           "other":  297
+                                       },
+                           "difference":  0,
+                           "orders":  222,
+                           "bank_deposit":  24954.17,
+                           "bank_date":  "2026-10-12",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  37243.11
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  446.92
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  2271.83
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -2271.83
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -148.97
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -5586.47
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -6145.11
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -1266.27
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  151.95
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -37.99
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  1923
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -1626
+                                         }
+                                     ]
+                       },
+                       {
+                           "settlement_id":  "23456789015",
+                           "start":  "2026-09-11T07:00:00+00:00",
+                           "end":  "2026-09-25T07:00:00+00:00",
+                           "deposit_date":  "2026-09-27T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  25641.61,
+                           "buckets":  {
+                                           "sales":  39816.61,
+                                           "fees":  -12826.94,
+                                           "refunds":  -787.68,
+                                           "promotions":  -157.38,
+                                           "tax":  0,
+                                           "other":  -403
+                                       },
+                           "difference":  0,
+                           "orders":  313,
+                           "bank_deposit":  25641.61,
+                           "bank_date":  "2026-09-28",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  39344.48
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  472.13
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  2400.01
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -2400.01
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -157.38
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -5901.67
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -6885.28
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -865.58
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  103.87
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -25.97
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Subscription Fee",
+                                             "amount":  -39.99
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  1626
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -2029
+                                         }
+                                     ]
+                       },
+                       {
+                           "settlement_id":  "23456789014",
+                           "start":  "2026-08-28T07:00:00+00:00",
+                           "end":  "2026-09-11T07:00:00+00:00",
+                           "deposit_date":  "2026-09-13T07:00:00+00:00",
+                           "currency":  "USD",
+                           "payout":  13573.31,
+                           "buckets":  {
+                                           "sales":  20691.2,
+                                           "fees":  -6849.36,
+                                           "refunds":  -483.75,
+                                           "promotions":  -81.78,
+                                           "tax":  0,
+                                           "other":  297
+                                       },
+                           "difference":  0,
+                           "orders":  264,
+                           "bank_deposit":  13573.31,
+                           "bank_date":  "2026-09-14",
+                           "lines":  [
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  20445.85
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Shipping",
+                                             "amount":  245.35
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Tax",
+                                             "amount":  1247.2
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemWithheldTax",
+                                             "description":  "MarketplaceFacilitatorTax-Principal",
+                                             "amount":  -1247.2
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "Promotion",
+                                             "description":  "Principal",
+                                             "amount":  -81.78
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  -3066.88
+                                         },
+                                         {
+                                             "transaction_type":  "Order",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "FBAPerUnitFulfillmentFee",
+                                             "amount":  -3782.48
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemPrice",
+                                             "description":  "Principal",
+                                             "amount":  -531.59
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "Commission",
+                                             "amount":  63.79
+                                         },
+                                         {
+                                             "transaction_type":  "Refund",
+                                             "amount_type":  "ItemFees",
+                                             "description":  "RefundCommission",
+                                             "amount":  -15.95
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Previous Reserve Amount Balance",
+                                             "amount":  2029
+                                         },
+                                         {
+                                             "transaction_type":  "other-transaction",
+                                             "amount_type":  "other-transaction",
+                                             "description":  "Current Reserve Amount",
+                                             "amount":  -1732
+                                         }
+                                     ]
+                       }
+                   ]
+}

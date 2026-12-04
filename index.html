@@ -261,6 +261,17 @@
   .wz-section h4 { font-family: var(--font-serif); font-size: 16px; margin-bottom: 10px; }
   .checklist { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
   .checklist li { display: flex; gap: 8px; align-items: flex-start; }
+  .guide-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .guide-steps li { display: flex; gap: 12px; align-items: flex-start; }
+  .guide-steps .hint { font-size: 13px; }
+  .gs-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-gold); color: var(--brand-black);
+          font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  .acc-period { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .acc-period select { font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface);
+                       border: 1px solid var(--border2); border-radius: 8px; padding: 8px 10px; min-height: 42px; max-width: 100%; }
+  .rec-table td, .rec-table th { font-size: 13px; }
+  .rec-input { width: 140px; text-align: right; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--border2); border-radius: 6px; background: var(--surface); color: var(--text); }
   .checklist .mark { font-weight: 700; min-width: 42px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding-top: 2px; }
   .checklist .mark.yes { color: var(--green); } .checklist .mark.no { color: var(--red); } .checklist .mark.todo { color: var(--muted); }
   .img-prev { width: 132px; height: 132px; border: 1px dashed var(--border2); border-radius: 10px; background: #fff;
@@ -787,11 +798,17 @@
 
   <!-- ============ TAB: ACCOUNTING & RECONCILIATION ============ -->
   <div class="tab-panel" id="tab-accounting">
-    <div class="sl">Accounting &amp; reconciliation <span class="neu" id="acc-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
+    <div class="sl">Accounting &amp; reconciliation <span class="sample-tag" id="acc-sample-tag" style="display:none">Sample data</span> <span class="neu" id="acc-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
+
+    <div class="acc-period">
+      <label for="acc-period" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)">Settlement period</label>
+      <select id="acc-period" onchange="selectStatement(this.value)"></select>
+      <span class="neu" style="font-size:13px" id="acc-period-note"></span>
+    </div>
 
     <div class="goal-row">
       <div class="card">
-        <h3>Previous statement</h3>
+        <h3 id="acc-prev-title">Previous statement</h3>
         <div class="cs" id="acc-prev-period">—</div>
         <div class="fbm-profit"><span class="kl">Payout</span><span class="fbm-profit-v" id="acc-prev-payout">—</span><span class="kd" id="acc-prev-deposit"></span></div>
         <div class="row-actions" style="justify-content:flex-start;margin-bottom:14px" id="acc-prev-actions"></div>
@@ -803,6 +820,15 @@
         <div class="fbm-grid" id="acc-prev-grid"></div>
         <div class="cs" style="margin:10px 0 0" id="acc-prev-diff"></div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="tab-period-bar" style="margin-bottom:6px">
+        <div><h3 id="acc-rec-title">Reconciliation statement</h3>
+          <div class="cs" style="margin-bottom:0">Amazon payout against the bank deposit, and the journal to post in Sage.</div></div>
+        <button type="button" class="btn-primary" onclick="downloadReconciliation()">Download reconciliation statement (CSV)</button>
+      </div>
+      <div id="acc-rec"></div>
     </div>
 
     <div class="card" style="margin-bottom:14px;">
@@ -886,21 +912,24 @@
     <div class="kpi4">
       <div class="kpi"><div class="kl">Live listings <span class="sample-tag" data-sample="listing">Sample data</span></div><div class="kv" id="cat-live">—</div><div class="kd neu" id="cat-live-sub">—</div></div>
       <div class="kpi"><div class="kl">Units at Amazon</div><div class="kv" id="cat-amz-units">—</div><div class="kd neu">FBA fulfillable (SP-API)</div></div>
-      <div class="kpi"><div class="kl">Units in warehouses <span class="sample-tag" data-sample="warehouse">Sample data</span></div><div class="kv" id="cat-wh-units">—</div><div class="kd neu">internal feed not connected</div></div>
+      <div class="kpi"><div class="kl">Available in warehouses <span class="sample-tag" data-sample="sage">Sample data</span></div><div class="kv" id="cat-wh-units">—</div><div class="kd neu" id="cat-wh-sub">Sage not connected</div></div>
       <div class="kpi"><div class="kl">Blended GPM <span class="sample-tag" data-sample="margin">Sample data</span></div><div class="kv" id="cat-gpm">—</div><div class="kd neu" id="cat-gpm-sub">—</div></div>
     </div>
 
     <div class="card" style="margin-bottom:14px;">
       <h3>Listings</h3>
       <div class="cs">Net value = Amazon price − Amazon fees − last cost. GPM = net value ÷ Amazon price. No cost on file shows "-". Low stock = under 45 days of cover or under 10 units.</div>
-      <div class="table-wrap"><table class="sku-table wide" id="cat-table">
+      <div class="table-wrap"><table class="sku-table wide" id="cat-table" style="min-width:1420px">
         <thead>
           <tr>
             <th class="l"><span class="sr-only">Image</span></th>
             <th class="l">Title <span class="sample-tag" data-sample="title">Sample data</span></th>
             <th class="l">SKU</th>
             <th>Qty in Amazon</th>
-            <th>Qty in warehouses <span class="sample-tag" data-sample="warehouse">Sample data</span></th>
+            <th>Warehouse on hand <span class="sample-tag" data-sample="sage">Sample data</span></th>
+            <th>Available <span class="sample-tag" data-sample="sage">Sample data</span></th>
+            <th>On order <span class="sample-tag" data-sample="sage">Sample data</span></th>
+            <th>Est. arrival <span class="sample-tag" data-sample="sage">Sample data</span></th>
             <th>Last cost <span class="sample-tag" data-sample="cost">Sample data</span></th>
             <th>Amazon price <span class="sample-tag" data-sample="price">Sample data</span></th>
             <th>Amazon fees</th>
@@ -909,14 +938,19 @@
             <th>Shipment</th>
           </tr>
         </thead>
-        <tbody id="cat-tbody"><tr><td colspan="11" class="l neu">Loading…</td></tr></tbody>
+        <tbody id="cat-tbody"><tr><td colspan="14" class="l neu">Loading…</td></tr></tbody>
       </table></div>
-      <div class="cs" style="margin:12px 0 0;">Amazon fees: realized per-unit fees (FBA + referral ÷ units) where the SKU has sales; "Est." = Product Fees API estimate at the current price; "Sample" = placeholder.</div>
+      <div class="cs" style="margin:12px 0 0;">Warehouse columns come from Sage: on hand, available (on hand minus stock committed to orders), quantity on open purchase orders and the expected arrival. Amazon fees: realized per-unit fees (FBA + referral ÷ units) where the SKU has sales; "Est." = Product Fees API estimate at the current price; "Sample" = placeholder.</div>
     </div>
 
     <div class="card" style="margin-bottom:14px;">
       <h3>Shipment drafts</h3>
       <div class="cs">Created with "Setup Shipment". Saved as drafts in this browser only; creating the shipment in Seller Central is connected in V2.</div>
+      <div class="row-actions" style="justify-content:flex-start;margin-bottom:12px">
+        <button type="button" class="filter-btn" id="fba-guide-btn" onclick="openFbaGuide(false)">FBA shipping guide</button>
+        <button type="button" class="btn-primary" id="ship-all-csv" onclick="downloadAllDrafts()">Download all drafts (CSV)</button>
+        <span class="neu" style="font-size:12px" id="ship-all-note"></span>
+      </div>
       <div id="ship-draft"></div>
     </div>
   </div>
@@ -2836,7 +2870,11 @@ async function renderCatalogTab() {
   const tbody = document.getElementById('cat-tbody');
   let cat;
   try { cat = await loadJson('data/catalog.json'); }
-  catch (e) { tbody.innerHTML = `<tr><td colspan="11" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
+  catch (e) { tbody.innerHTML = `<tr><td colspan="14" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
+  let sage = { rows: [] };
+  try { sage = await loadJson('data/sage_inventory.json'); } catch (e) { sage = { rows: [] }; }
+  sageRows = Object.fromEntries((sage.rows || []).map(s => [s.sku, s]));
+  sageIsSample = !!sage._sample;
 
   const rows = (cat.rows || []).slice();
 
@@ -2845,16 +2883,18 @@ async function renderCatalogTab() {
   const sampleCols = new Set(Array.isArray(cat._sample_columns) ? cat._sample_columns
     : cat._sample ? ['listing', 'title', 'warehouse', 'cost', 'price'] : []);
   if (sampleCols.has('cost') || sampleCols.has('price') || rows.some(r => r.fees_source === 'sample')) sampleCols.add('margin');
+  if (sageIsSample) sampleCols.add('sage');
   document.querySelectorAll('#tab-catalog [data-sample]').forEach(el => {
     const col = el.dataset.sample;
     el.style.display = (col === 'any' ? sampleCols.size > 0 : sampleCols.has(col)) ? '' : 'none';
   });
   safeSet('cat-synced', cat._synced_at ? 'Synced from Amazon ' + new Date(cat._synced_at).toLocaleString() : '');
 
-  let whUnits = 0, whKnown = 0, amzUnits = 0, netSum = 0, priceSum = 0, costed = 0;
+  let whAvail = 0, whOnHand = 0, whOnOrder = 0, whKnown = 0, amzUnits = 0, netSum = 0, priceSum = 0, costed = 0;
   rows.forEach(r => {
     amzUnits += r.amazon_qty || 0;
-    if (r.warehouse_qty != null) { whUnits += r.warehouse_qty; whKnown++; }
+    const sg = sageRows[r.sku];
+    if (sg) { whAvail += sg.available || 0; whOnHand += sg.on_hand || 0; whOnOrder += sg.on_order || 0; whKnown++; }
     const n = catalogNet(r);
     if (n) { netSum += n.net; priceSum += r.amazon_price; costed++; }
   });
@@ -2863,7 +2903,8 @@ async function renderCatalogTab() {
   safeSet('cat-live', (hasStatus ? buyable : rows.length).toLocaleString());
   safeSet('cat-live-sub', hasStatus ? `buyable, of ${rows.length} listings` : 'SKUs with stock or sales');
   safeSet('cat-amz-units', amzUnits.toLocaleString());
-  safeSet('cat-wh-units', whKnown ? whUnits.toLocaleString() : '-');
+  safeSet('cat-wh-units', whKnown ? whAvail.toLocaleString() : '-');
+  safeSet('cat-wh-sub', whKnown ? `${whOnHand.toLocaleString()} on hand · ${whOnOrder.toLocaleString()} on order` : 'Sage not connected');
   safeSet('cat-gpm', priceSum > 0 ? (netSum / priceSum * 100).toFixed(1) + '%' : '-');
   safeSet('cat-gpm-sub', `${costed} of ${rows.length} SKUs have a cost on file`);
 
@@ -2897,7 +2938,7 @@ async function renderCatalogTab() {
       <td class="l" style="max-width:260px"><span class="sku-name">${esc(r.title || r.sku)}</span>${statusNote}</td>
       <td class="l nw">${esc(r.sku)}${r.asin ? '<div class="sku-sub">' + esc(r.asin) + '</div>' : ''}</td>
       <td><strong>${(r.amazon_qty || 0).toLocaleString()}</strong><div class="sku-sub">${stockLabel(r)}</div></td>
-      <td>${r.warehouse_qty == null ? '-' : r.warehouse_qty.toLocaleString()}</td>
+      ${sageCells(sageRows[r.sku])}
       <td>${cost}</td>
       <td>${money2(r.amazon_price)}</td>
       <td>${fees}</td>
@@ -2905,23 +2946,58 @@ async function renderCatalogTab() {
       <td style="min-width:80px">${gpmCell}</td>
       <td style="white-space:nowrap">${shipmentCell(r)}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="11" class="l neu">No listings in data/catalog.json</td></tr>';
+  }).join('') || '<tr><td colspan="14" class="l neu">No listings in data/catalog.json</td></tr>';
   catalogRows = Object.fromEntries(rows.map(r => [r.sku, r]));
   renderShipmentDraft();
 }
 let catalogRows = {};
+// Sage warehouse stock (data/sage_inventory.json; sample until the Sage integration exists)
+let sageRows = {};
+let sageIsSample = false;
+function sageCells(sg) {
+  if (!sg) return '<td>-</td><td>-</td><td>-</td><td>-</td>';
+  const committedAll = sg.on_hand > 0 && sg.available <= 0;
+  const avail = committedAll
+    ? `<strong class="dn">0</strong><div class="sku-sub"><span class="pill pill-r">All committed</span></div>`
+    : `<strong>${(sg.available || 0).toLocaleString()}</strong>${sg.committed ? `<div class="sku-sub">${sg.committed.toLocaleString()} committed</div>` : ''}`;
+  const eta = sg.on_order > 0 && sg.eta ? `${esc(accDate(sg.eta))}${sg.po ? `<div class="sku-sub">${esc(sg.po)}</div>` : ''}` : '-';
+  return `<td>${(sg.on_hand || 0).toLocaleString()}</td><td>${avail}</td><td>${sg.on_order ? sg.on_order.toLocaleString() : '-'}</td><td class="nw">${eta}</td>`;
+}
 
 // ============ ACCOUNTING & RECONCILIATION ============
-// Reads data/statements/index.json (written by statements_sync.py). Nothing here calls Amazon.
+// Reads data/statements/index.json (written by statements_sync.py); falls back to
+// data/statements/sample.json until the first real statement syncs. Nothing here calls Amazon.
 let accStatements = [];
 let accSelected = null;
+let accIsSample = false;
 const ACC_REC_KEY = 'a1.accounting.reconciled.v1';
+const ACC_BANK_KEY = 'a1.accounting.bankDeposit.v1';
 function readReconciled() { try { return JSON.parse(localStorage.getItem(ACC_REC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function cents(v) { return Math.round((Number(v) || 0) * 100); }
+function bankFor(s) {
+  const b = lsGet(ACC_BANK_KEY, {}) || {};
+  const v = b[s.settlement_id];
+  if (v !== undefined && v !== null && v !== '' && !isNaN(v)) return Number(v);
+  return s.bank_deposit != null ? Number(s.bank_deposit) : null;
+}
+function setBank(id, v) {
+  const b = lsGet(ACC_BANK_KEY, {}) || {};
+  if (v === '' || isNaN(Number(v))) delete b[id]; else b[id] = Number(v);
+  lsSet(ACC_BANK_KEY, b);
+  renderRecon(); renderAccountingTable(); renderAccTop();
+}
+function accDiff(s) { const bank = bankFor(s); return bank == null ? null : (cents(bank) - cents(s.payout)) / 100; }
+function isMatched(s) {
+  const r = readReconciled();
+  if (r[s.settlement_id] !== undefined) return r[s.settlement_id] !== false;
+  const d = accDiff(s);
+  return d !== null && d === 0;
+}
 function toggleReconciled(id, on) {
   const r = readReconciled();
-  if (on) r[id] = new Date().toISOString(); else delete r[id];
+  r[id] = on ? new Date().toISOString() : false;
   try { localStorage.setItem(ACC_REC_KEY, JSON.stringify(r)); } catch (e) {}
-  renderAccountingTable();
+  renderAccountingTable(); renderRecon();
 }
 function accDate(s) {
   if (!s) return '—';
@@ -2931,6 +3007,56 @@ function accDate(s) {
 }
 function accPeriod(s) { return accDate(s.start) + ' – ' + accDate(s.end); }
 function accOther(b) { return (b.other || 0) + (b.promotions || 0) + (b.tax || 0); }
+function accAggregate() {
+  if (!accStatements.length) return null;
+  const b = { sales: 0, fees: 0, refunds: 0, promotions: 0, tax: 0, other: 0 }, lines = {};
+  let payout = 0, orders = 0;
+  accStatements.forEach(s => {
+    payout += cents(s.payout); orders += s.orders || 0;
+    Object.keys(b).forEach(k => { b[k] += cents((s.buckets || {})[k]); });
+    (s.lines || []).forEach(l => { const k = [l.transaction_type, l.amount_type, l.description].join('\u0001'); lines[k] = (lines[k] || 0) + cents(l.amount); });
+  });
+  Object.keys(b).forEach(k => { b[k] /= 100; });
+  return { settlement_id: 'all', isAll: true, start: accStatements[accStatements.length - 1].start, end: accStatements[0].end,
+    deposit_date: '', currency: accStatements[0].currency || 'USD', payout: payout / 100, buckets: b, difference: 0, orders,
+    lines: Object.entries(lines).map(([k, v]) => { const p = k.split('\u0001'); return { transaction_type: p[0], amount_type: p[1], description: p[2], amount: v / 100 }; }).sort((x, y) => x.amount - y.amount) };
+}
+function accCurrent() { return accSelected === 'all' ? accAggregate() : accStatements.find(x => x.settlement_id === accSelected) || null; }
+
+// Suggested GL mapping for settlement lines. Confirm against A1's chart of accounts.
+function glFor(l) {
+  const t = (l.transaction_type || '').toLowerCase(), a = (l.amount_type || '').toLowerCase(), d = (l.description || '').toLowerCase();
+  if (d.includes('reserve')) return ['1250', 'Amazon reserve'];
+  if (a.includes('tax') || d.includes('tax')) return ['2200', 'Sales tax collected by marketplace (not revenue)'];
+  if (t.includes('refund')) return (a === 'itemfees' || d.includes('commission')) ? ['5200', 'Amazon referral fees'] : ['4900', 'Refunds & returns'];
+  if (a === 'promotion' || d.includes('promotion')) return ['4020', 'Promotions & discounts'];
+  if (t === 'order' && a === 'itemprice') return d.includes('shipping') ? ['4010', 'Shipping income'] : ['4000', 'Amazon sales'];
+  if (d.includes('commission') || d.includes('closingfee') || d.includes('referral')) return ['5200', 'Amazon referral fees'];
+  if (d.includes('fba') || d.includes('fulfil')) return ['5210', 'FBA fulfilment fees'];
+  if (d.includes('storage')) return ['5220', 'Storage fees'];
+  if (d.includes('subscription')) return ['5230', 'Seller subscription'];
+  if (d.includes('reimburse')) return ['4950', 'Amazon reimbursements'];
+  return ['5290', 'Other Amazon fees & adjustments'];
+}
+// Journal for a statement: each GL account's net amount as a debit or credit, plus the bank debit for the payout. Balances by construction.
+function accJournal(s) {
+  const acc = {};
+  (s.lines || []).forEach(l => { const [no, name] = glFor(l); const k = no + '|' + name; acc[k] = (acc[k] || 0) + cents(l.amount); });
+  const rows = Object.entries(acc).filter(([, v]) => v !== 0).map(([k, v]) => {
+    const [no, name] = k.split('|');
+    return { no, name, debit: v < 0 ? -v : 0, credit: v > 0 ? v : 0 };
+  }).sort((x, y) => x.no.localeCompare(y.no));
+  const p = cents(s.payout);
+  rows.unshift({ no: '1010', name: 'Bank (Amazon payout)', debit: p > 0 ? p : 0, credit: p < 0 ? -p : 0 });
+  const totalD = rows.reduce((a, r) => a + r.debit, 0), totalC = rows.reduce((a, r) => a + r.credit, 0);
+  return { rows, totalD, totalC };
+}
+function recStatus(s) {
+  const d = accDiff(s);
+  if (isMatched(s)) return ['Matched', 'pill-g'];
+  if (d === null) return ['Bank deposit not entered', 'pill-a'];
+  return ['Difference to investigate', 'pill-r'];
+}
 function downloadAccSummary(id) {
   const s = accStatements.find(x => x.settlement_id === id);
   if (!s) return;
@@ -2941,73 +3067,148 @@ function downloadAccSummary(id) {
     ...(s.lines || []).map(l => [l.transaction_type, l.amount_type, l.description, l.amount])];
   downloadText('A1-Amazon-settlement-' + s.settlement_id + '-summary.csv', rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
 }
+function downloadReconciliation() {
+  const cur = accCurrent();
+  if (!cur) return;
+  const m2 = c => (c / 100).toFixed(2);
+  const out = [];
+  const row = (...a) => out.push(a.map(csvCell).join(','));
+  const today = new Date(); const prepared = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  row('A1 American - Amazon settlement reconciliation' + (accIsSample ? ' (SAMPLE DATA)' : ''));
+  if (cur.isAll) {
+    row('Periods', accPeriod(cur) + ` (${accStatements.length} statements)`);
+  } else {
+    row('Settlement ID', cur.settlement_id); row('Period', accPeriod(cur)); row('Deposit date', accDate(cur.deposit_date));
+  }
+  row('Currency', cur.currency || 'USD'); row('Prepared', prepared); row('');
+  if (cur.isAll) {
+    row('Settlement ID', 'Period', 'Deposit date', 'Amazon payout', 'Bank deposit', 'Difference', 'Status');
+    accStatements.forEach(s => { const b = bankFor(s), d = accDiff(s);
+      row(s.settlement_id, accPeriod(s), accDate(s.deposit_date), m2(cents(s.payout)), b == null ? '' : m2(cents(b)), d == null ? '' : d.toFixed(2), recStatus(s)[0]); });
+    row('');
+  }
+  const j = accJournal(cur);
+  row('Journal' + (cur.isAll ? ' (all periods combined)' : ''));
+  row('GL account', 'Account name', 'Debit', 'Credit');
+  j.rows.forEach(r => row(r.no, r.name, r.debit ? m2(r.debit) : '', r.credit ? m2(r.credit) : ''));
+  row('', 'Totals', m2(j.totalD), m2(j.totalC));
+  row('');
+  if (!cur.isAll) {
+    const b = bankFor(cur), d = accDiff(cur);
+    row('Amazon payout', m2(cents(cur.payout))); row('Bank deposit', b == null ? '' : m2(cents(b)));
+    row('Difference', d == null ? '' : d.toFixed(2)); row('Status', recStatus(cur)[0]); row('');
+  }
+  row('Suggested GL accounts - confirm against our chart of accounts before posting.');
+  const name = cur.isAll ? 'A1-Amazon-reconciliation-all-periods.csv' : `A1-Amazon-reconciliation-${cur.settlement_id}.csv`;
+  downloadText(name, out.join('\r\n'));
+}
 function accButtons(s, primary) {
   const id = esc(JSON.stringify(String(s.settlement_id)));
   const file = s.file ? `<a class="${primary ? 'btn-primary' : 'filter-btn'}" style="text-decoration:none;display:inline-flex;align-items:center" href="data/statements/${encodeURIComponent(s.file)}" download="A1-Amazon-settlement-${esc(s.settlement_id)}.txt">${primary ? 'Download statement' : 'Statement'}</a>` : '';
-  return `<span class="row-actions">${file}<button class="filter-btn" onclick="downloadAccSummary(${id})">${primary ? 'Download summary (CSV)' : 'CSV'}</button></span>`;
+  return `<span class="row-actions">${file}<button class="filter-btn" onclick="downloadAccSummary(${id})">${primary ? 'Download statement summary (CSV)' : 'CSV'}</button></span>`;
+}
+function renderAccTop() {
+  const s = accCurrent();
+  const chk = document.getElementById('acc-prev-reconciled');
+  if (!s) {
+    safeSet('acc-prev-title', 'Previous statement'); safeSet('acc-prev-period', 'No statements yet');
+    safeSet('acc-prev-payout', '—'); safeSet('acc-prev-deposit', '');
+    document.getElementById('acc-prev-actions').innerHTML = ''; document.getElementById('acc-prev-grid').innerHTML = '';
+    safeSet('acc-prev-diff', ''); chk.disabled = true; return;
+  }
+  const b = s.buckets || {};
+  safeSet('acc-prev-title', s.isAll ? 'All periods' : (accStatements[0] && s.settlement_id === accStatements[0].settlement_id ? 'Previous statement' : 'Selected statement'));
+  safeSet('acc-prev-period', s.isAll ? `${accPeriod(s)} · ${accStatements.length} statements` : accPeriod(s) + ' · settlement ' + s.settlement_id);
+  const pv = document.getElementById('acc-prev-payout');
+  pv.textContent = fmt(s.payout, 2); pv.className = 'fbm-profit-v' + (s.payout < 0 ? ' dn' : '');
+  safeSet('acc-prev-deposit', s.isAll ? 'total paid out' : 'deposited ' + accDate(s.deposit_date));
+  document.getElementById('acc-prev-actions').innerHTML = s.isAll ? '' : accButtons(s, true);
+  const cell = (label, v) => `<div class="kpi"><div class="kl">${label}</div><div class="kv">${fmt(v || 0, 0)}</div></div>`;
+  document.getElementById('acc-prev-grid').innerHTML = cell('Sales', b.sales) + cell('Amazon fees', b.fees) +
+    cell('Refunds', b.refunds) + cell('Promotions', b.promotions) + cell('Sales tax', b.tax) + cell('Other', b.other);
+  safeSet('acc-prev-diff', Math.abs(s.difference || 0) >= 0.01
+    ? `Lines differ from the payout by ${fmt(s.difference, 2)}; check the statement.` : 'Lines add up to the payout.');
+  if (s.isAll) { chk.disabled = true; chk.checked = false; }
+  else { chk.disabled = false; chk.dataset.id = s.settlement_id; chk.checked = isMatched(s); }
+}
+function renderRecon() {
+  const box = document.getElementById('acc-rec');
+  const s = accCurrent();
+  if (!s) { box.innerHTML = '<p class="neu">No statements yet.</p>'; return; }
+  safeSet('acc-rec-title', 'Reconciliation statement · ' + (s.isAll ? 'all periods' : accPeriod(s)));
+  let top = '';
+  if (s.isAll) {
+    top = `<div class="table-wrap"><table class="sku-table rec-table" style="min-width:640px"><thead><tr><th class="l">Settlement period</th><th>Amazon payout</th><th>Bank deposit</th><th>Difference</th><th class="l">Status</th></tr></thead><tbody>` +
+      accStatements.map(x => { const b = bankFor(x), d = accDiff(x), st = recStatus(x);
+        return `<tr><td class="l nw">${esc(accPeriod(x))}</td><td>${money2(x.payout)}</td><td>${b == null ? '-' : money2(b)}</td><td class="${d ? 'dn' : ''}">${d == null ? '-' : money2(d)}</td><td class="l"><span class="pill ${st[1]}">${esc(st[0])}</span></td></tr>`; }).join('') +
+      `</tbody></table></div>`;
+  } else {
+    const b = bankFor(s), d = accDiff(s), st = recStatus(s);
+    const inputId = 'acc-bank-' + domId(s.settlement_id);
+    top = `<div class="table-wrap"><table class="sku-table rec-table" style="min-width:520px"><tbody>
+      <tr><td class="l">Amazon payout (statement)</td><td><strong>${money2(s.payout)}</strong></td></tr>
+      <tr><td class="l"><label for="${inputId}">Bank deposit${s.bank_date ? ' · ' + esc(accDate(s.bank_date)) : ''}</label>${accIsSample ? ' <span class="sample-tag">Sample</span>' : ''}</td>
+        <td><input class="rec-input" id="${inputId}" type="number" step="0.01" inputmode="decimal" value="${b == null ? '' : esc(b)}" placeholder="Enter amount" onchange="setBank(${esc(JSON.stringify(s.settlement_id))}, this.value)"></td></tr>
+      <tr><td class="l">Difference (bank − payout)</td><td class="${d ? 'dn' : ''}"><strong>${d == null ? '-' : money2(d)}</strong></td></tr>
+      <tr><td class="l">Status</td><td><span class="pill ${st[1]}">${esc(st[0])}</span></td></tr></tbody></table></div>`;
+  }
+  const j = accJournal(s), m = c => money2(c / 100);
+  box.innerHTML = top + `<h4 style="margin:16px 0 6px;font-size:14px">Journal${s.isAll ? ' (all periods combined)' : ''}</h4>
+    <div class="cs" style="margin-bottom:6px">Suggested GL accounts, confirm against our chart of accounts before posting.</div>
+    <div class="table-wrap"><table class="sku-table rec-table" style="min-width:520px"><thead><tr><th class="l">GL account</th><th class="l">Account name</th><th>Debit</th><th>Credit</th></tr></thead><tbody>` +
+    j.rows.map(r => `<tr><td class="l nw">${esc(r.no)}</td><td class="l">${esc(r.name)}</td><td>${r.debit ? m(r.debit) : ''}</td><td>${r.credit ? m(r.credit) : ''}</td></tr>`).join('') +
+    `<tr class="fbm-total"><td class="l"><strong>Totals</strong></td><td class="l">${j.totalD === j.totalC ? 'Balanced' : 'Out of balance'}</td><td><strong>${m(j.totalD)}</strong></td><td><strong>${m(j.totalC)}</strong></td></tr></tbody></table></div>`;
 }
 function selectStatement(id) {
-  accSelected = id;
-  const s = accStatements.find(x => x.settlement_id === id);
-  safeSet('acc-lines-title', s ? 'Statement lines · ' + accPeriod(s) : 'Statement lines');
+  accSelected = id || (accStatements[0] ? accStatements[0].settlement_id : null);
+  const sel = document.getElementById('acc-period');
+  if (sel && accSelected) sel.value = accSelected;
+  const s = accCurrent();
+  safeSet('acc-lines-title', s ? 'Statement lines · ' + (s.isAll ? 'all periods' : accPeriod(s)) : 'Statement lines');
   document.getElementById('acc-lines').innerHTML = s && (s.lines || []).length
     ? s.lines.map(l => `<tr><td class="l">${esc(l.transaction_type)}</td><td class="l">${esc(l.amount_type)}</td><td class="l">${esc(l.description)}</td><td class="${l.amount < 0 ? 'dn' : ''}">${money2(l.amount)}</td></tr>`).join('')
       + `<tr class="fbm-total"><td class="l"><strong>Payout</strong></td><td></td><td></td><td><strong>${money2(s.payout)}</strong></td></tr>`
     : '<tr><td colspan="4" class="l neu">No statement selected.</td></tr>';
-  renderAccountingTable();
+  renderAccTop(); renderRecon(); renderAccountingTable();
 }
 function renderAccountingTable() {
-  const rec = readReconciled();
   document.getElementById('acc-tbody').innerHTML = accStatements.length ? accStatements.map(s => {
     const b = s.buckets || {};
     const id = esc(JSON.stringify(String(s.settlement_id)));
     const sel = s.settlement_id === accSelected;
+    const st = recStatus(s);
     return `<tr${sel ? ' style="background:var(--surface2)"' : ''}>
       <td class="l nw"><button class="link-btn" onclick="selectStatement(${id})" aria-pressed="${sel}">${esc(accPeriod(s))}</button><div class="sku-sub">ID ${esc(s.settlement_id)} · ${s.orders || 0} orders</div></td>
       <td class="l nw">${esc(accDate(s.deposit_date))}</td>
       <td>${money2(b.sales)}</td><td>${money2(b.fees)}</td><td>${money2(b.refunds)}</td><td>${money2(accOther(b))}</td>
       <td><strong>${money2(s.payout)}</strong></td>
-      <td class="l nw">${rec[s.settlement_id] ? '<span class="pill pill-g">Matched</span>' : '<span class="pill pill-a">Open</span>'}</td>
+      <td class="l nw"><span class="pill ${st[1]}">${esc(st[0] === 'Matched' ? 'Matched' : st[0] === 'Difference to investigate' ? 'Difference' : 'Open')}</span></td>
       <td class="nw">${accButtons(s, false)}</td>
     </tr>`;
   }).join('') : '<tr><td colspan="9" class="l neu">No statements yet.</td></tr>';
-  const prev = accStatements[0];
-  const chk = document.getElementById('acc-prev-reconciled');
-  if (prev) { chk.dataset.id = prev.settlement_id; chk.checked = !!rec[prev.settlement_id]; chk.disabled = false; }
-  else { chk.disabled = true; }
 }
 async function renderAccountingTab() {
   let data;
   try { data = await loadJson('data/statements/index.json'); } catch (e) { data = { statements: [] }; }
-  accStatements = (data.statements || []).slice().sort((a, b) => String(b.end).localeCompare(String(a.end)));
-  safeSet('acc-synced', data._generated_at ? 'Updated ' + new Date(data._generated_at).toLocaleString() : '');
-  const prev = accStatements[0];
-  if (prev) {
-    const b = prev.buckets || {};
-    safeSet('acc-prev-period', accPeriod(prev) + ' · settlement ' + prev.settlement_id);
-    const pv = document.getElementById('acc-prev-payout');
-    pv.textContent = fmt(prev.payout, 2); pv.className = 'fbm-profit-v' + (prev.payout < 0 ? ' dn' : '');
-    safeSet('acc-prev-deposit', 'deposited ' + accDate(prev.deposit_date));
-    document.getElementById('acc-prev-actions').innerHTML = accButtons(prev, true);
-    const cell = (label, v) => `<div class="kpi"><div class="kl">${label}</div><div class="kv">${fmt(v || 0, 0)}</div></div>`;
-    document.getElementById('acc-prev-grid').innerHTML = cell('Sales', b.sales) + cell('Amazon fees', b.fees) +
-      cell('Refunds', b.refunds) + cell('Promotions', b.promotions) + cell('Sales tax', b.tax) + cell('Other', b.other);
-    safeSet('acc-prev-diff', Math.abs(prev.difference || 0) >= 0.01
-      ? `Lines differ from the payout by ${fmt(prev.difference, 2)}; check the statement.`
-      : 'Lines add up to the payout.');
-  } else {
-    safeSet('acc-prev-period', 'No statements yet');
-    document.getElementById('acc-prev-actions').innerHTML = '';
-    document.getElementById('acc-prev-grid').innerHTML = '';
-    safeSet('acc-prev-diff', '');
+  accIsSample = false;
+  if (!(data.statements || []).length) {
+    try { const smp = await loadJson('data/statements/sample.json'); if ((smp.statements || []).length) { data = smp; accIsSample = true; } } catch (e) {}
   }
+  accStatements = (data.statements || []).slice().sort((a, b) => String(b.end).localeCompare(String(a.end)));
+  document.getElementById('acc-sample-tag').style.display = accIsSample ? '' : 'none';
+  safeSet('acc-synced', !accIsSample && data._generated_at ? 'Updated ' + new Date(data._generated_at).toLocaleString() : '');
+  const sel = document.getElementById('acc-period');
+  sel.innerHTML = accStatements.map((s, i) => `<option value="${esc(s.settlement_id)}">${esc(accPeriod(s))}${i === 0 ? ' (previous)' : ''}</option>`).join('') +
+    (accStatements.length ? '<option value="all">All periods</option>' : '<option value="">No statements yet</option>');
+  safeSet('acc-period-note', accStatements.length ? `${accStatements.length} statements${accIsSample ? ' · sample' : ''}` : '');
   const notes = [];
-  if (!data._generated_at) notes.push(['a', 'Statements appear after the next daily sync (11:00 UTC), or run the workflow in GitHub Actions now. The SP-API app needs the "Finance and Accounting" role.']);
-  notes.push(['g', 'Statements are Amazon’s settlement reports, saved as Amazon sends them (tab-separated text that opens in Excel). The CSV summary groups the lines by transaction type for invoicing and journal entries.']);
-  notes.push(['a', 'Sales tax that Amazon collects and pays for us is shown separately; it is not revenue. "Matched to bank deposit" is saved in this browser only.']);
+  if (accIsSample) notes.push(['a', 'Sample statements until the first real Amazon statement syncs. They show how statements, the period toggle and the reconciliation download will work; the figures are not A1’s.']);
+  else if (!data._generated_at) notes.push(['a', 'Statements appear after the next daily sync (11:00 UTC), or run the workflow in GitHub Actions now. The SP-API app needs the "Finance and Accounting" role.']);
+  notes.push(['g', 'Statements are Amazon’s settlement reports, saved as Amazon sends them (tab-separated text that opens in Excel). The reconciliation CSV adds the bank check and a balanced journal for Sage.']);
+  notes.push(['a', 'Sales tax that Amazon collects and pays for us is shown separately; it is not revenue. Bank deposits and "Matched" ticks are saved in this browser only.']);
   document.getElementById('acc-notes').innerHTML = notes.map(([t, txt]) =>
     `<div class="insight"><div class="i-dot i-${t}"></div><div>${txt}</div></div>`).join('');
-  selectStatement(accSelected && accStatements.some(s => s.settlement_id === accSelected) ? accSelected : (prev ? prev.settlement_id : null));
+  selectStatement(accSelected && (accSelected === 'all' || accStatements.some(s => s.settlement_id === accSelected)) ? accSelected : (accStatements[0] ? accStatements[0].settlement_id : null));
 }
 
 // ============ FBM PROFITABILITY ============
@@ -3248,6 +3449,21 @@ function swSet(field, value) {
 function swSetUnits(i, v) {
   SW.items[i].units = v; swRecalcBoxes();
   const t = document.getElementById('sw-total-units'); if (t) t.textContent = swTotalUnits().toLocaleString();
+  const w = document.getElementById('sw-avail-warn-' + i); if (w) w.innerHTML = swAvailWarn(SW.items[i]);
+}
+// Sage stock check for a wizard line: non-blocking text warning when units exceed what is available
+function swAvailCell(it) {
+  const sg = sageRows[it.sku];
+  if (!sg) return '-<div class="sku-sub">Sage not connected</div>';
+  const next = sg.on_order > 0 && sg.eta ? `<div class="sku-sub">${sg.on_order.toLocaleString()} on order · ${esc(accDate(sg.eta))}</div>` : '';
+  return `<strong>${(sg.available || 0).toLocaleString()}</strong><div class="sku-sub">of ${(sg.on_hand || 0).toLocaleString()} on hand</div>${sg.available <= 0 ? next : ''}`;
+}
+function swAvailWarn(it) {
+  const sg = sageRows[it.sku];
+  const n = parseInt(it.units, 10) || 0;
+  if (!sg || n <= (sg.available || 0)) return '';
+  const nextPo = sg.on_order > 0 && sg.eta ? ` Next PO${sg.po ? ' ' + esc(sg.po) : ''} (${sg.on_order.toLocaleString()} units) arrives ${esc(accDate(sg.eta))}.` : ' Nothing is on order in Sage.';
+  return `<div class="warn">Warning: only ${(sg.available || 0).toLocaleString()} available in the warehouse; ${(sg.committed || 0).toLocaleString()} committed.${nextPo}</div>`;
 }
 function swLiveChecks() {
   const box = document.getElementById('sw-box-warn');
@@ -3321,18 +3537,20 @@ function renderShipWizard(focusSel) {
   } else if (SW.step === 0) {
     const inShip = new Set(SW.items.map(i => i.sku));
     const others = Object.keys(catalogRows).filter(s => !inShip.has(s)).sort();
-    body = `<div class="wz-section"><h4>What are you sending to Amazon?</h4>
+    body = `<p class="hint" style="margin:0 0 10px">New to FBA? <button type="button" class="link-btn" onclick="openFbaGuide(true)">Read the shipping guide</button></p>
+      <div class="wz-section"><h4>What are you sending to Amazon?</h4>
       ${fieldErr(e, 'items')}
-      <div class="table-wrap"><table class="sku-table" style="min-width:620px">
-        <thead><tr><th class="l"><span class="sr-only">Image</span></th><th class="l">Product</th><th>At Amazon</th><th>Suggested</th><th>Units to send</th><th><span class="sr-only">Remove</span></th></tr></thead>
+      <div class="table-wrap"><table class="sku-table" style="min-width:720px">
+        <thead><tr><th class="l"><span class="sr-only">Image</span></th><th class="l">Product</th><th>At Amazon</th><th>Available in warehouse${sageIsSample ? ' <span class="sample-tag">Sample</span>' : ''}</th><th>Suggested</th><th>Units to send</th><th><span class="sr-only">Remove</span></th></tr></thead>
         <tbody>${SW.items.map((it, i) => `<tr>
           <td class="l">${it.image_url ? `<div class="tile"><img src="${esc(it.image_url)}" alt=""></div>` : `<div class="tile" aria-hidden="true">${esc(it.sku.slice(0, 2))}</div>`}</td>
           <td class="l" style="max-width:260px"><span class="sku-name">${esc(it.title)}</span><div class="sku-sub">${esc(it.sku)}${it.asin ? ' · ' + esc(it.asin) : ''}</div></td>
           <td>${it.amazon_qty == null ? '-' : it.amazon_qty.toLocaleString()}</td>
+          <td>${swAvailCell(it)}</td>
           <td>${it.suggested.toLocaleString()}<div class="sku-sub">60 days</div></td>
           <td><label class="sr-only" for="sw-units-${i}">Units to send for ${esc(it.sku)}</label>
-            <input class="inp" style="width:96px;text-align:right" id="sw-units-${i}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.units)}" oninput="swSetUnits(${i}, this.value)" ${inv(e, 'units' + i)}>
-            ${fieldErr(e, 'units' + i)}</td>
+            <input class="inp" style="width:96px;text-align:right" id="sw-units-${i}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.units)}" oninput="swSetUnits(${i}, this.value)" ${inv(e, 'units' + i)} aria-describedby="sw-avail-warn-${i}">
+            ${fieldErr(e, 'units' + i)}<div id="sw-avail-warn-${i}" aria-live="polite" style="text-align:left;max-width:240px;margin-left:auto">${swAvailWarn(it)}</div></td>
           <td><button type="button" class="filter-btn" onclick="swRemoveItem(${i})" ${SW.items.length < 2 ? 'disabled' : ''} aria-label="Remove ${esc(it.sku)}">Remove</button></td>
         </tr>`).join('')}</tbody></table></div>
       <p class="hint" style="margin-top:8px">Total units: <strong id="sw-total-units">${total.toLocaleString()}</strong></p></div>
@@ -3438,10 +3656,49 @@ function deleteShipment(id) {
   writeShipments(readShipments().filter(x => x.id !== id));
   renderCatalogTab();
 }
+// ---- FBA shipping guide (tutorial) and all-drafts download ----
+const FBA_GUIDE = [
+  ['Check what is free to ship', 'Inventory manager', 'Look at Available and Est. arrival on the Amazon Catalog tab. Stock committed to other orders in Sage cannot go to Amazon.'],
+  ['Create the draft in the dashboard', 'Warehouse team', 'Use Setup Shipment on each SKU: units, boxes, weights and carrier in one place, with a draft ID to track it.'],
+  ['Create the shipment in Seller Central', 'Warehouse team', 'Send to Amazon → create a new shipment using the draft’s SKUs, quantities and box details. Amazon chooses the fulfillment center.'],
+  ['Prep and label every unit', 'Warehouse team', 'FNSKU label on every unit unless Amazon labels for us; poly-bag or bubble-wrap where Amazon requires it; expiry dates on dated items.'],
+  ['Pack the boxes', 'Warehouse team', 'No side over 25 in and no box over 50 lb (only a single oversize unit may exceed it, with a Team lift label). One box label per box, on a side, not across a seam.'],
+  ['Enter box contents in Seller Central', 'Warehouse team', 'Dimensions, weights and what is in each box. Missing box content information leads to manual processing fees.'],
+  ['Choose the carrier and book pickup', 'Warehouse team', 'Amazon Partnered Carrier (UPS) for small parcel, or LTL freight with pallet labels. Book the pickup.'],
+  ['Ship and record it', 'Warehouse team', 'Enter tracking, mark shipped, set the dashboard draft to Shipped and record the Amazon shipment ID in our shipping report.'],
+  ['Watch receiving', 'Warehouse team → Finance', 'Within about two weeks compare units received with units sent. Flag any shortfall to Finance so a claim is filed in time.'],
+];
+const FBA_GUIDE_NOTE = 'Amazon changes its shipping and prep rules; confirm details in Seller Central Help before relying on them.';
+function fbaGuideHtml(fromWizard) {
+  return modalHead('Amazon Catalog · Warehouse team', 'How to ship to Amazon FBA', null, 0) +
+    `<div class="modal-body"><ol class="guide-steps">${FBA_GUIDE.map((g, i) => `<li><span class="gs-n" aria-hidden="true">${i + 1}</span><div><strong>${esc(g[0])}</strong> <span class="pill pill-b">${esc(g[1])}</span><div class="hint" style="margin-top:3px">${esc(g[2])}</div></div></li>`).join('')}</ol>
+    <p class="hint" style="margin-top:12px">${esc(FBA_GUIDE_NOTE)}</p></div>` +
+    modalFoot('', `<button type="button" class="filter-btn" onclick="downloadFbaChecklist()">Download checklist (.txt)</button>` +
+      (fromWizard ? `<button type="button" class="btn-primary" onclick="renderShipWizard()">Back to shipment</button>` : `<button type="button" class="btn-primary" onclick="closeModal()">Done</button>`));
+}
+function openFbaGuide(fromWizard) {
+  if (!fromWizard) openModal('fba-guide-btn');
+  setModal(fbaGuideHtml(!!fromWizard && !!SW), '.modal-foot .filter-btn');
+}
+function downloadFbaChecklist() {
+  const lines = ['A1 American - Shipping to Amazon FBA: checklist', 'Shipment / draft ID: ____________   Date: ____________', ''];
+  FBA_GUIDE.forEach((g, i) => { lines.push(`[ ] ${i + 1}. ${g[0]} (${g[1]})`); lines.push(`      ${g[2]}`); });
+  lines.push('', FBA_GUIDE_NOTE);
+  downloadText('A1-FBA-shipping-checklist.txt', lines.join('\r\n'), 'text/plain;charset=utf-8');
+}
+function downloadAllDrafts() {
+  const list = readShipments();
+  if (!list.length) return;
+  const out = [['Draft ID', 'Created', 'Status', 'SKU', 'Title', 'Units', 'Boxes (shipment)', 'Carrier', 'Ship date'].join(',')];
+  list.forEach(d => (d.items || []).forEach(i => out.push([d.id, (d.created_at || '').slice(0, 10), d.status, i.sku, i.title, i.units, d.boxes, swCarrierLabel(d.carrier), d.ship_date].map(csvCell).join(','))));
+  downloadText('A1-FBA-shipment-drafts.csv', out.join('\r\n'));
+}
 function renderShipmentDraft() {
   const box = document.getElementById('ship-draft');
   if (!box) return;
   const list = readShipments();
+  const allBtn = document.getElementById('ship-all-csv');
+  if (allBtn) { allBtn.disabled = !list.length; safeSet('ship-all-note', list.length ? `${list.length} draft${list.length === 1 ? '' : 's'}` : 'No drafts to download yet'); }
   let html = shipStorageOk ? '' : '<div class="insight" style="margin-bottom:10px"><div class="i-dot i-r"></div><div>This browser blocked local storage, so drafts will not be saved after you leave the page.</div></div>';
   if (!list.length) {
     box.innerHTML = html + '<div class="insights"><div class="insight"><div class="i-dot i-g"></div><div>No shipment drafts yet. Use "Setup Shipment" on a listing above.</div></div></div>';
