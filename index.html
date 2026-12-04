@@ -305,6 +305,10 @@
   .sku-table.wide { min-width: 1080px; }
   .sku-table th.l, .sku-table td.l { text-align: left; }
   .sku-table td.nw, .sku-table.wide .pill { white-space: nowrap; }
+  .prod-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; max-width: 225px; }
+  .sku-table td.ds { min-width: 140px; }
+  .sku-table td.ds .pill { white-space: normal; text-align: center; }
+  .prod-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sample-tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 99px; font-size: 9px;
                 font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: middle;
                 background: var(--amber-bg); color: var(--amber); white-space: nowrap; }
@@ -935,31 +939,22 @@
 
     <div class="card" style="margin-bottom:14px;">
       <h3>Listings</h3>
-      <div class="cs">Net value = Amazon price − Amazon fees − last cost. GPM = net value ÷ Amazon price. No cost on file shows "-". Low stock = under 45 days of cover or under 10 units.</div>
-      <div class="table-wrap"><table class="sku-table wide" id="cat-table" style="min-width:1640px">
+      <div class="cs">Highest Amazon stock first. Prices, fees and margins are on the SKU Performance and Profitability tabs.</div>
+      <div class="table-wrap"><table class="sku-table wide" id="cat-table" style="min-width:880px">
         <thead>
           <tr>
-            <th class="l"><span class="sr-only">Image</span></th>
-            <th class="l">Title <span class="sample-tag" data-sample="title">Sample data</span></th>
+            <th class="l">Product <span class="sample-tag" data-sample="title">Sample data</span></th>
             <th class="l">SKU</th>
-            <th>Qty in Amazon</th>
+            <th>Qty in FBA</th>
             <th>AWD <span class="sample-tag" data-sample="awd">Sample data</span></th>
             <th>Days supply <span class="sample-tag" data-sample="awd">Sample data</span></th>
-            <th>Warehouse on hand <span class="sample-tag" data-sample="sage">Sample data</span></th>
-            <th>Available <span class="sample-tag" data-sample="sage">Sample data</span></th>
-            <th>On order <span class="sample-tag" data-sample="sage">Sample data</span></th>
-            <th>Est. arrival <span class="sample-tag" data-sample="sage">Sample data</span></th>
-            <th>Last cost <span class="sample-tag" data-sample="cost">Sample data</span></th>
-            <th>Amazon price <span class="sample-tag" data-sample="price">Sample data</span></th>
-            <th>Amazon fees</th>
-            <th>Net value <span class="sample-tag" data-sample="margin">Sample data</span></th>
-            <th>GPM <span class="sample-tag" data-sample="margin">Sample data</span></th>
+            <th>Sage warehouse <span class="sample-tag" data-sample="sage">Sample data</span></th>
             <th>Shipment</th>
           </tr>
         </thead>
-        <tbody id="cat-tbody"><tr><td colspan="16" class="l neu">Loading…</td></tr></tbody>
+        <tbody id="cat-tbody"><tr><td colspan="7" class="l neu">Loading…</td></tr></tbody>
       </table></div>
-      <div class="cs" style="margin:12px 0 0;">AWD = units in Amazon Warehousing &amp; Distribution available to replenish FBA. Days supply = units ÷ average daily sales: AWD days on top, AWD + FBA days underneath. Under 90 days in AWD is the signal to order from China. Warehouse columns come from Sage: on hand, available (on hand minus stock committed to orders), quantity on open purchase orders and the expected arrival. Amazon fees: realized per-unit fees (FBA + referral ÷ units) where the SKU has sales; "Est." = Product Fees API estimate at the current price; "Sample" = placeholder.</div>
+      <div class="cs" style="margin:12px 0 0;">AWD = units in Amazon Warehousing &amp; Distribution available to replenish FBA. Days supply = units ÷ average daily sales: AWD days on top, AWD + FBA days underneath; under 90 days in AWD is the signal to order from China. Sage warehouse = units on hand, with what is available after orders already committed, and any open purchase order with its expected arrival.</div>
     </div>
 
     <div class="card" style="margin-bottom:14px;">
@@ -2889,7 +2884,7 @@ async function renderCatalogTab() {
   const tbody = document.getElementById('cat-tbody');
   let cat;
   try { cat = await loadJson('data/catalog.json'); }
-  catch (e) { tbody.innerHTML = `<tr><td colspan="16" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
+  catch (e) { tbody.innerHTML = `<tr><td colspan="7" class="l dn">Could not load data/catalog.json (${esc(e.message)})</td></tr>`; return; }
   let sage = { rows: [] };
   try { sage = await loadJson('data/sage_inventory.json'); } catch (e) { sage = { rows: [] }; }
   sageRows = Object.fromEntries((sage.rows || []).map(s => [s.sku, s]));
@@ -2958,42 +2953,21 @@ async function renderCatalogTab() {
   rows.sort((a, b) => (b.amazon_qty || 0) - (a.amazon_qty || 0) || String(a.sku).localeCompare(b.sku));
 
   tbody.innerHTML = rows.map(r => {
-    const n = catalogNet(r);
     const initials = esc(String(r.sku || '?').slice(0, 2));
     const tile = r.image_url
-      ? `<div class="tile"><img src="${esc(r.image_url)}" alt="${esc(r.title)}" loading="lazy"></div>`
+      ? `<div class="tile"><img src="${esc(r.image_url)}" alt="" loading="lazy"></div>`
       : `<div class="tile" aria-hidden="true">${initials}</div>`;
-    const cost = r.last_cogs == null ? '-'
-      : `${money2(r.last_cogs)}<div class="sku-sub">${esc(r.cogs_date || '')}</div>`;
-    const feeNote = r.fees_source === 'sample' ? SAMPLE_TAG
-      : r.fees_source === 'estimate' ? '<span class="neu">Est.</span>' : '';
-    const fees = money2(r.amazon_fees) + (feeNote ? '<div class="sku-sub">' + feeNote + '</div>' : '');
     const statusNote = Array.isArray(r.status) && !r.status.includes('BUYABLE')
       ? '<div class="sku-sub">Not buyable</div>' : '';
-    let gpmCell = '-', netCell = '-';
-    if (n) {
-      const pct = n.gpm * 100;
-      const cls = n.net < 0 ? 'dn' : '';
-      netCell = `<span class="${cls}">${money2(n.net)}</span>`;
-      const barColor = pct < 0 ? 'var(--red-mid)' : pct < 15 ? 'var(--amber-mid)' : 'var(--green-mid)';
-      gpmCell = `<span class="${cls}">${pct.toFixed(1)}%</span>
-        <div class="margin-bar" aria-hidden="true"><div class="margin-fill" style="width:${Math.max(0, Math.min(100, pct))}%;background:${barColor}"></div></div>`;
-    }
     return `<tr>
-      <td class="l">${tile}</td>
-      <td class="l" style="max-width:260px"><span class="sku-name">${esc(r.title || r.sku)}</span>${statusNote}</td>
+      <td class="l"><div class="prod-cell">${tile}<div><span class="sku-name prod-title" title="${esc(r.title || r.sku)}">${esc(r.title || r.sku)}</span>${statusNote}</div></div></td>
       <td class="l nw">${esc(r.sku)}${r.asin ? '<div class="sku-sub">' + esc(r.asin) + '</div>' : ''}</td>
       <td><strong>${(r.amazon_qty || 0).toLocaleString()}</strong><div class="sku-sub">${stockLabel(r)}</div></td>
       ${awdCells(r)}
-      ${sageCells(sageRows[r.sku])}
-      <td>${cost}</td>
-      <td>${money2(r.amazon_price)}</td>
-      <td>${fees}</td>
-      <td>${netCell}</td>
-      <td style="min-width:80px">${gpmCell}</td>
+      <td class="nw">${sageCompactCell(sageRows[r.sku])}</td>
       <td style="white-space:nowrap">${shipmentCell(r)}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="16" class="l neu">No listings in data/catalog.json</td></tr>';
+  }).join('') || '<tr><td colspan="7" class="l neu">No listings in data/catalog.json</td></tr>';
   catalogRows = Object.fromEntries(rows.map(r => [r.sku, r]));
   renderShipmentDraft();
 }
@@ -3026,11 +3000,22 @@ function awdCells(r) {
       ? `<div class="sku-sub"><span class="pill pill-r">Under 90 days · order from China</span></div>` : '';
     dsCell = `<strong>${esc(awdTxt)}</strong><div class="sku-sub">${Math.round(ds.total)} days AWD + FBA</div>${flag}`;
   }
-  return `<td>${awdCell}</td><td class="nw">${dsCell}</td>`;
+  return `<td>${awdCell}</td><td class="ds">${dsCell}</td>`;
 }
 // Sage warehouse stock (data/sage_inventory.json; sample until the Sage integration exists)
 let sageRows = {};
 let sageIsSample = false;
+// One compact cell: on hand, what is free after commitments, and the next PO
+function sageCompactCell(sg) {
+  if (!sg) return '-';
+  const committedAll = sg.on_hand > 0 && sg.available <= 0;
+  const avail = committedAll
+    ? '<div class="sku-sub"><span class="pill pill-r">All committed</span></div>'
+    : `<div class="sku-sub">${(sg.available || 0).toLocaleString()} available</div>`;
+  const po = sg.on_order > 0
+    ? `<div class="sku-sub">+${sg.on_order.toLocaleString()} on order${sg.eta ? ' · ' + esc(accDate(sg.eta)) : ''}</div>` : '';
+  return `<strong>${(sg.on_hand || 0).toLocaleString()}</strong>${avail}${po}`;
+}
 function sageCells(sg) {
   if (!sg) return '<td>-</td><td>-</td><td>-</td><td>-</td>';
   const committedAll = sg.on_hand > 0 && sg.available <= 0;
