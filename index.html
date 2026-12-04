@@ -112,7 +112,7 @@
 
   /* SKU table */
   .sku-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .table-wrap { overflow-x: auto; width: 100%; }
+  .table-wrap { overflow-x: auto; width: 100%; position: relative; /* contains .sr-only labels so they can't widen the page */ }
   .sku-table th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase;
                   letter-spacing: 0.06em; color: var(--muted); padding: 0 10px 10px 0; border-bottom: 2px solid var(--border2); }
   .sku-table th:not(:first-child) { text-align: right; }
@@ -208,6 +208,72 @@
   .fbm-filter select { font: inherit; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--text);
                        background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
   .sku-table tr.fbm-total td { border-top: 2px solid var(--border2); background: var(--surface2); }
+
+  /* Wizards (Create FBA shipment, Create Amazon listing): drafts only, nothing is sent to Amazon */
+  body.modal-open { overflow: hidden; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(33,35,34,0.55); z-index: 1000;
+                    display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .modal { background: var(--bg); border-radius: 14px; width: min(860px, 100%); max-height: calc(100vh - 48px);
+           display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(12,35,64,0.35); outline: none; }
+  .modal-head { padding: 20px 24px 14px; border-bottom: 1px solid var(--border); background: var(--surface); border-radius: 14px 14px 0 0; }
+  .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .modal-kicker { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+  .modal-title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--brand-black); line-height: 1.2; margin-top: 2px; }
+  .modal-close { background: none; border: 1px solid var(--border2); border-radius: 8px; min-width: 40px; min-height: 40px;
+                 font-size: 20px; line-height: 1; cursor: pointer; color: var(--text); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin-top: 14px; }
+  .steps li { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .steps li .n { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+                 font-size: 11px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); }
+  .steps li.done .n { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+  .steps li[aria-current="step"] { color: var(--brand-black); }
+  .steps li[aria-current="step"] .n { background: var(--brand-gold); color: var(--brand-black); border-color: var(--brand-gold); }
+  .modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+  .modal-foot { padding: 14px 24px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 14px 14px;
+                display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .modal-foot .note { font-size: 11px; color: var(--muted); flex: 1 1 220px; }
+  .modal-foot .actions { display: flex; gap: 8px; margin-left: auto; }
+  .modal .btn-primary, .modal .filter-btn { min-height: 40px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field > label, .field > .flabel, fieldset.field > legend { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+  fieldset.field { border: none; }
+  .inp { font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border2);
+         border-radius: 8px; padding: 9px 11px; min-height: 42px; width: 100%; }
+  textarea.inp { min-height: 96px; resize: vertical; }
+  .inp[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+  .inp:focus-visible { outline: 3px solid var(--brand-navy); outline-offset: 1px; }
+  .hint { font-size: 11px; color: var(--muted); }
+  .err { font-size: 12px; font-weight: 600; color: var(--red); }
+  .err::before { content: "Error: "; }
+  .warn { font-size: 12px; font-weight: 600; color: var(--amber); background: var(--amber-bg); border-radius: 6px; padding: 6px 9px; }
+  .warn::before { content: "Warning: "; }
+  .okline { font-size: 12px; font-weight: 600; color: var(--green); }
+  .counter { font-size: 11px; color: var(--muted); text-align: right; }
+  .counter.over { color: var(--red); font-weight: 700; }
+  .choice { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 8px 0; cursor: pointer; }
+  .choice input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--brand-navy); flex-shrink: 0; }
+  .wz-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .wz-section h4 { font-family: var(--font-serif); font-size: 16px; margin-bottom: 10px; }
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  .checklist li { display: flex; gap: 8px; align-items: flex-start; }
+  .checklist .mark { font-weight: 700; min-width: 42px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding-top: 2px; }
+  .checklist .mark.yes { color: var(--green); } .checklist .mark.no { color: var(--red); } .checklist .mark.todo { color: var(--muted); }
+  .img-prev { width: 132px; height: 132px; border: 1px dashed var(--border2); border-radius: 10px; background: #fff;
+              display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; color: var(--muted); text-align: center; }
+  .img-prev img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .img-grid .img-prev { width: 100%; height: 96px; }
+  .ready-meter { height: 10px; border-radius: 5px; background: var(--surface2); overflow: hidden; margin: 6px 0 4px; }
+  .ready-meter > div { height: 100%; background: var(--brand-gold); }
+  .draft-id { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--brand-navy); }
+  @media (max-width: 720px) {
+    .modal-backdrop { padding: 0; }
+    .modal { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+    .modal-head, .modal-foot { border-radius: 0; }
+    .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
+    .modal-title { font-size: 20px; }
+  }
 
   /* Catalog + Opportunities tabs (reuse kpi/card/sku-table/pill; only these additions) */
   .tabs { max-width: 100%; overflow-x: auto; }
@@ -801,8 +867,8 @@
     </div>
 
     <div class="card" style="margin-bottom:14px;">
-      <h3>Shipment draft (this browser only)</h3>
-      <div class="cs">Suggested quantity covers 60 days at the current daily rate, minus units already at Amazon. Saved in this browser's local storage only. Nothing is sent to Amazon; creating real FBA shipments needs a backend (not built yet).</div>
+      <h3>Shipment drafts</h3>
+      <div class="cs">Created with "Setup Shipment". Saved as drafts in this browser only; creating the shipment in Seller Central is connected in V2.</div>
       <div id="ship-draft"></div>
     </div>
   </div>
@@ -813,7 +879,7 @@
 
     <div class="card" style="margin-bottom:14px;">
       <h3>Internal items not yet on Amazon</h3>
-      <div class="cs">Sorted by score, high to low. Grade: A ≥ 85 · B 70–84 · C 55–69 · D &lt; 55. "Add to Amazon" only adds the item to a draft queue in this browser. Nothing is sent to Amazon.</div>
+      <div class="cs">Sorted by score, high to low. Grade: A ≥ 85 · B 70–84 · C 55–69 · D &lt; 55. "Add to Amazon" opens the listing builder and saves a listing draft in this browser. Nothing is sent to Amazon.</div>
       <div class="table-wrap"><table class="sku-table wide" id="opp-table" style="min-width:700px">
         <thead>
           <tr>
@@ -830,13 +896,14 @@
     </div>
 
     <div class="card" style="margin-bottom:14px;">
-      <h3>Draft queue (this browser only)</h3>
+      <h3>Listing drafts (this browser only)</h3>
       <div class="cs">Saved in this browser's local storage. Other people and devices won't see it, and clearing site data empties it.</div>
       <div class="insights" id="opp-queue"></div>
     </div>
   </div>
 
   <div class="stamp" id="stamp">—</div>
+  <div id="modal-root"></div>
 
   <!-- TAB: HISTORY -->
   <div class="tab-panel" id="tab-history">
@@ -2904,17 +2971,86 @@ function renderFbmOrders() {
     </tr>`;
 }
 
-// ---- Catalog shipment draft: localStorage only, never sent anywhere ----
-const SHIP_DRAFT_KEY = 'a1.catalog.shipmentDraft.v1';
+// ============ WIZARDS: Create FBA shipment / Create Amazon listing ============
+// Demo-grade builders. Everything is saved as a draft in this browser's localStorage.
+// Nothing here calls Amazon or any other network service.
+const V2_NOTE = 'Saved as a draft in this browser. Creating it in Seller Central is connected in V2.';
+
+// ---- Shared modal: focus trap, Esc, scroll lock, focus return ----
+const Modal = { openerId: null, opener: null, onClose: null };
+function lsGet(key, dflt) { try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? dflt : v; } catch (e) { return dflt; } }
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+function modalFocusables() {
+  const m = document.querySelector('#modal-root .modal');
+  return m ? [...m.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null || el === document.activeElement) : [];
+}
+function modalKeydown(e) {
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  const f = modalFocusables();
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (!document.querySelector('#modal-root .modal').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+}
+function openModal(openerId) {
+  Modal.opener = document.activeElement;
+  Modal.openerId = openerId || (Modal.opener && Modal.opener.id) || null;
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', modalKeydown);
+}
+function setModal(html, focusSel) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="modal-backdrop" onmousedown="if(event.target===this)closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">${html}</div></div>`;
+  const target = (focusSel && root.querySelector(focusSel)) || root.querySelector('.modal-body input, .modal-body select, .modal-body textarea, .modal-body button') || root.querySelector('.modal');
+  if (target) target.focus();
+}
+function closeModal() {
+  document.getElementById('modal-root').innerHTML = '';
+  document.body.classList.remove('modal-open');
+  document.removeEventListener('keydown', modalKeydown);
+  const f = Modal.onClose; Modal.onClose = null;
+  // Re-render the table first (it may replace the opener button), then return focus to it
+  Promise.resolve(f ? f() : null).catch(() => {}).then(() => {
+    const back = (Modal.openerId && document.getElementById(Modal.openerId)) ||
+                 (Modal.opener && Modal.opener.isConnected ? Modal.opener : null) ||
+                 document.querySelector('.tab.active');
+    if (back) back.focus();
+  });
+}
+function modalHead(kicker, title, steps, cur) {
+  const stepHtml = steps ? `<ol class="steps" aria-label="Steps">${steps.map((s, i) =>
+    `<li class="${i < cur ? 'done' : ''}" ${i === cur ? 'aria-current="step"' : ''}><span class="n">${i < cur ? '✓' : i + 1}</span>${esc(s)}</li>`).join('')}</ol>` : '';
+  return `<div class="modal-head"><div class="modal-head-row"><div><div class="modal-kicker">${esc(kicker)}</div>
+    <h2 class="modal-title" id="modal-title">${esc(title)}</h2></div>
+    <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">×</button></div>${stepHtml}</div>`;
+}
+function modalFoot(note, actions) {
+  return `<div class="modal-foot"><div class="note">${note || ''}</div><div class="actions">${actions}</div></div>`;
+}
+function fieldErr(errs, key) { return errs && errs[key] ? `<div class="err" id="err-${key}">${esc(errs[key])}</div>` : ''; }
+function inv(errs, key) { return errs && errs[key] ? `aria-invalid="true" aria-describedby="err-${key}"` : ''; }
+function domId(s) { return String(s).replace(/[^A-Za-z0-9_-]/g, '_'); }
+function todayPlus(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
+function downloadText(filename, text, type) {
+  const blob = new Blob([text], { type: type || 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function csvCell(v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+
+// ---- Shipment drafts (Amazon Catalog tab) ----
+const SHIPMENTS_KEY = 'a1.catalog.shipments.v2';
+const SHIP_SEQ_KEY = 'a1.catalog.shipmentSeq.v2';
+const SHIP_STATUSES = ['Draft', 'Ready to ship', 'Shipped'];
 let shipStorageOk = true;
-function readShipDraft() {
-  try { return JSON.parse(localStorage.getItem(SHIP_DRAFT_KEY) || '{}') || {}; }
-  catch (e) { return {}; }
-}
-function writeShipDraft(s) {
-  try { localStorage.setItem(SHIP_DRAFT_KEY, JSON.stringify(s)); shipStorageOk = true; }
-  catch (e) { shipStorageOk = false; }
-}
+function readShipments() { const v = lsGet(SHIPMENTS_KEY, []); return Array.isArray(v) ? v : []; }
+function writeShipments(list) { shipStorageOk = lsSet(SHIPMENTS_KEY, list); return shipStorageOk; }
 function amazonStockFor(sku) {
   const row = catalogRows[sku];
   if (row && row.amazon_qty != null) return row.amazon_qty;
@@ -2926,60 +3062,494 @@ function suggestedShipQty(sku) {
   const inv = (globalData && globalData.inventory && globalData.inventory[sku]) || {};
   return Math.max(1, Math.ceil((inv.daily_rate || 0) * 60 - (amazonStockFor(sku) || 0)));
 }
+function openDraftsFor(sku) {
+  return readShipments().filter(d => d.status !== 'Shipped' && (d.items || []).some(i => i.sku === sku));
+}
 function shipmentCell(row) {
   const arg = esc(JSON.stringify(String(row.sku)));
-  if (readShipDraft()[row.sku]) {
-    return `<span class="row-actions"><span class="pill pill-b">In draft</span>
-      <button class="filter-btn" onclick="removeFromShipment(${arg})" aria-label="Undo shipment for ${esc(row.sku)}">Undo</button></span>`;
+  const drafts = openDraftsFor(row.sku);
+  const note = drafts.length ? `<div class="sku-sub">In ${esc(drafts.map(d => d.id).join(', '))}</div>` : '';
+  return `<button class="btn-primary" id="ship-btn-${domId(row.sku)}" onclick="openShipmentWizard(${arg})" aria-label="Setup shipment for ${esc(row.sku)}">Setup Shipment</button>${note}`;
+}
+
+let SW = null; // shipment wizard state
+const SW_STEPS = ['Items', 'Packing', 'Shipping', 'Review'];
+function swItem(sku) {
+  const r = catalogRows[sku] || { sku };
+  const suggested = suggestedShipQty(sku);
+  return { sku, title: r.title || sku, asin: r.asin || '', image_url: r.image_url || '', amazon_qty: amazonStockFor(sku), suggested, units: suggested };
+}
+function openShipmentWizard(sku) {
+  openModal('ship-btn-' + domId(sku));
+  SW = { step: 0, errs: {}, items: [swItem(sku)], perBox: 12, boxes: null, boxesAuto: true,
+         L: '', W: '', H: '', weight: '', prep: 'Seller', labeled: false,
+         shipFrom: 'A1 American warehouse', shipDate: todayPlus(2), carrier: 'spd', tracking: '', created: null };
+  swRecalcBoxes();
+  renderShipWizard();
+}
+function swTotalUnits() { return SW.items.reduce((a, i) => a + (parseInt(i.units, 10) || 0), 0); }
+function swRecalcBoxes() {
+  if (SW.boxesAuto) { const per = parseInt(SW.perBox, 10); SW.boxes = per > 0 ? Math.max(1, Math.ceil(swTotalUnits() / per)) : ''; }
+}
+function swSet(field, value) {
+  SW[field] = value;
+  if (field === 'perBox') { swRecalcBoxes(); const b = document.getElementById('sw-boxes'); if (b) b.value = SW.boxes; }
+  if (field === 'boxes') SW.boxesAuto = false;
+  swLiveChecks();
+}
+function swSetUnits(i, v) {
+  SW.items[i].units = v; swRecalcBoxes();
+  const t = document.getElementById('sw-total-units'); if (t) t.textContent = swTotalUnits().toLocaleString();
+}
+function swLiveChecks() {
+  const box = document.getElementById('sw-box-warn');
+  if (!box) return;
+  const dims = [SW.L, SW.W, SW.H].map(Number);
+  const w = [];
+  if (dims.some(d => d > 25)) w.push('A side is over 25 in. Amazon’s standard box limit is 25 in on any side; oversized boxes need special handling.');
+  if (Number(SW.weight) > 50) w.push('Box weight is over 50 lb. Amazon requires a “Team lift” label over 50 lb and does not accept boxes over 50 lb unless a single unit weighs more.');
+  box.innerHTML = w.map(x => `<div class="warn">${esc(x)}</div>`).join('');
+  const auto = document.getElementById('sw-boxes-auto');
+  if (auto) auto.textContent = SW.boxesAuto ? 'Auto: total units ÷ units per box' : 'Edited by hand';
+}
+function swAddItem() {
+  const sel = document.getElementById('sw-add');
+  if (!sel || !sel.value) return;
+  SW.items.push(swItem(sel.value)); swRecalcBoxes(); renderShipWizard('#sw-add');
+}
+function swRemoveItem(i) { SW.items.splice(i, 1); swRecalcBoxes(); renderShipWizard('#sw-add'); }
+function swValidate() {
+  const e = {};
+  if (SW.step === 0) {
+    if (!SW.items.length) e.items = 'Add at least one SKU.';
+    SW.items.forEach((it, i) => { const n = Number(it.units); if (!(Number.isInteger(n) && n >= 1)) e['units' + i] = 'Enter a whole number of units, 1 or more.'; });
   }
-  return `<button class="btn-primary" onclick="addToShipment(${arg})" aria-label="Setup shipment for ${esc(row.sku)}">Setup Shipment</button>`;
+  if (SW.step === 1) {
+    const per = Number(SW.perBox), boxes = Number(SW.boxes);
+    if (!(Number.isInteger(per) && per >= 1)) e.perBox = 'Enter units per box (1 or more).';
+    if (!(Number.isInteger(boxes) && boxes >= 1)) e.boxes = 'Enter the number of boxes (1 or more).';
+    else if (per >= 1 && boxes * per < swTotalUnits()) e.boxes = `${boxes} boxes × ${per} units holds ${boxes * per}, fewer than the ${swTotalUnits()} units in this shipment.`;
+    ['L', 'W', 'H'].forEach(k => { if (!(Number(SW[k]) > 0)) e[k] = 'Required, in inches.'; });
+    if (!(Number(SW.weight) > 0)) e.weight = 'Required, in pounds.';
+  }
+  if (SW.step === 2) {
+    if (!SW.shipDate) e.shipDate = 'Choose a ship date.';
+    else if (SW.shipDate < new Date().toISOString().slice(0, 10)) e.shipDate = 'Ship date can’t be in the past.';
+  }
+  return e;
 }
-function addToShipment(sku) {
-  const s = readShipDraft();
-  s[sku] = { qty: suggestedShipQty(sku), added_at: new Date().toISOString() };
-  writeShipDraft(s);
+function swNext() {
+  SW.errs = swValidate();
+  const keys = Object.keys(SW.errs);
+  if (keys.length) { renderShipWizard('[aria-invalid="true"]'); return; }
+  SW.step++; renderShipWizard();
+}
+function swBack() { SW.errs = {}; SW.step = Math.max(0, SW.step - 1); renderShipWizard(); }
+function swCarrierLabel(c) { return { spd: 'Amazon Partnered Carrier (UPS)', own: 'Own carrier', ltl: 'LTL freight' }[c] || c; }
+function renderShipWizard(focusSel) {
+  const e = SW.errs, total = swTotalUnits();
+  const head = modalHead('Amazon Catalog · Setup Shipment', SW.created ? 'Shipment draft created' : 'Create FBA shipment', SW.created ? null : SW_STEPS, SW.step);
+  let body = '', foot = '';
+  if (SW.created) {
+    const d = SW.created;
+    body = `<div class="wz-section" role="status">
+        <div class="modal-kicker">Internal draft ID</div>
+        <div class="draft-id">${esc(d.id)}</div>
+        <div style="margin:6px 0 12px"><span class="pill pill-b">Draft</span></div>
+        <div class="fgrid" style="margin-bottom:0">
+          <div class="kpi"><div class="kl">SKUs</div><div class="kv">${d.items.length}</div></div>
+          <div class="kpi"><div class="kl">Units</div><div class="kv">${d.units.toLocaleString()}</div></div>
+          <div class="kpi"><div class="kl">Boxes</div><div class="kv">${d.boxes}</div></div>
+          <div class="kpi"><div class="kl">Total weight</div><div class="kv">${d.total_weight} lb</div></div>
+        </div></div>
+      <div class="wz-section"><h4>Next for the warehouse team</h4><ul class="checklist">
+        <li><span class="mark todo">To do</span>Print FNSKU labels for each unit${d.labeled ? ' (already labeled)' : ''}</li>
+        <li><span class="mark todo">To do</span>Print box labels once Amazon assigns the fulfillment center</li>
+        <li><span class="mark todo">To do</span>${d.carrier === 'spd' ? 'Book the UPS pickup through the partnered carrier program' : d.carrier === 'ltl' ? 'Book the LTL freight carrier and pallet labels' : 'Book your carrier'}</li>
+        <li><span class="mark todo">To do</span>Enter tracking numbers and mark the shipment "Shipped"</li></ul></div>
+      <p class="hint">${esc(V2_NOTE)}</p>`;
+    foot = modalFoot('', `<button type="button" class="filter-btn" onclick="swDownloadCsv(${esc(JSON.stringify(d.id))})">Download packing list (CSV)</button>
+      <button type="button" class="btn-primary" onclick="closeModal()">Done</button>`);
+  } else if (SW.step === 0) {
+    const inShip = new Set(SW.items.map(i => i.sku));
+    const others = Object.keys(catalogRows).filter(s => !inShip.has(s)).sort();
+    body = `<div class="wz-section"><h4>What are you sending to Amazon?</h4>
+      ${fieldErr(e, 'items')}
+      <div class="table-wrap"><table class="sku-table" style="min-width:620px">
+        <thead><tr><th class="l"><span class="sr-only">Image</span></th><th class="l">Product</th><th>At Amazon</th><th>Suggested</th><th>Units to send</th><th><span class="sr-only">Remove</span></th></tr></thead>
+        <tbody>${SW.items.map((it, i) => `<tr>
+          <td class="l">${it.image_url ? `<div class="tile"><img src="${esc(it.image_url)}" alt=""></div>` : `<div class="tile" aria-hidden="true">${esc(it.sku.slice(0, 2))}</div>`}</td>
+          <td class="l" style="max-width:260px"><span class="sku-name">${esc(it.title)}</span><div class="sku-sub">${esc(it.sku)}${it.asin ? ' · ' + esc(it.asin) : ''}</div></td>
+          <td>${it.amazon_qty == null ? '-' : it.amazon_qty.toLocaleString()}</td>
+          <td>${it.suggested.toLocaleString()}<div class="sku-sub">60 days</div></td>
+          <td><label class="sr-only" for="sw-units-${i}">Units to send for ${esc(it.sku)}</label>
+            <input class="inp" style="width:96px;text-align:right" id="sw-units-${i}" type="number" min="1" step="1" inputmode="numeric" value="${esc(it.units)}" oninput="swSetUnits(${i}, this.value)" ${inv(e, 'units' + i)}>
+            ${fieldErr(e, 'units' + i)}</td>
+          <td><button type="button" class="filter-btn" onclick="swRemoveItem(${i})" ${SW.items.length < 2 ? 'disabled' : ''} aria-label="Remove ${esc(it.sku)}">Remove</button></td>
+        </tr>`).join('')}</tbody></table></div>
+      <p class="hint" style="margin-top:8px">Total units: <strong id="sw-total-units">${total.toLocaleString()}</strong></p></div>
+      <div class="wz-section"><div class="field"><label for="sw-add">Add another SKU</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select class="inp" id="sw-add" style="flex:1 1 240px">
+          <option value="">Choose a SKU…</option>${others.map(s => `<option value="${esc(s)}">${esc(s)} · ${esc((catalogRows[s].title || '').slice(0, 60))}</option>`).join('')}
+        </select><button type="button" class="filter-btn" onclick="swAddItem()">Add SKU</button></div></div></div>`;
+  } else if (SW.step === 1) {
+    body = `<div class="wz-section"><h4>Boxes</h4>
+      <div class="fgrid">
+        <div class="field"><label for="sw-per">Units per box</label><input class="inp" id="sw-per" type="number" min="1" step="1" value="${esc(SW.perBox)}" oninput="swSet('perBox', this.value)" ${inv(e, 'perBox')}>${fieldErr(e, 'perBox')}</div>
+        <div class="field"><label for="sw-boxes">Number of boxes</label><input class="inp" id="sw-boxes" type="number" min="1" step="1" value="${esc(SW.boxes)}" oninput="swSet('boxes', this.value)" ${inv(e, 'boxes')}>
+          <span class="hint" id="sw-boxes-auto">${SW.boxesAuto ? 'Auto: total units ÷ units per box' : 'Edited by hand'}</span>${fieldErr(e, 'boxes')}</div>
+        <div class="field"><span class="flabel">Total units</span><div class="kpi" style="padding:10px 12px"><div class="kv" style="font-size:20px">${total.toLocaleString()}</div></div></div>
+      </div>
+      <div class="fgrid">
+        <div class="field"><label for="sw-L">Length (in)</label><input class="inp" id="sw-L" type="number" min="0" step="0.1" value="${esc(SW.L)}" oninput="swSet('L', this.value)" ${inv(e, 'L')}>${fieldErr(e, 'L')}</div>
+        <div class="field"><label for="sw-W">Width (in)</label><input class="inp" id="sw-W" type="number" min="0" step="0.1" value="${esc(SW.W)}" oninput="swSet('W', this.value)" ${inv(e, 'W')}>${fieldErr(e, 'W')}</div>
+        <div class="field"><label for="sw-H">Height (in)</label><input class="inp" id="sw-H" type="number" min="0" step="0.1" value="${esc(SW.H)}" oninput="swSet('H', this.value)" ${inv(e, 'H')}>${fieldErr(e, 'H')}</div>
+        <div class="field"><label for="sw-wt">Weight per box (lb)</label><input class="inp" id="sw-wt" type="number" min="0" step="0.1" value="${esc(SW.weight)}" oninput="swSet('weight', this.value)" ${inv(e, 'weight')}>${fieldErr(e, 'weight')}</div>
+      </div>
+      <div id="sw-box-warn" style="display:flex;flex-direction:column;gap:6px" aria-live="polite"></div></div>
+      <div class="wz-section"><h4>Prep and labeling</h4>
+      <div class="fgrid" style="margin-bottom:4px">
+        <div class="field"><label for="sw-prep">Who preps and labels units</label><select class="inp" id="sw-prep" onchange="swSet('prep', this.value)">
+          <option ${SW.prep === 'Seller' ? 'selected' : ''} value="Seller">Seller (A1 American warehouse)</option>
+          <option ${SW.prep === 'Amazon' ? 'selected' : ''} value="Amazon">Amazon (per-unit fee)</option></select></div>
+      </div>
+      <label class="choice"><input type="checkbox" ${SW.labeled ? 'checked' : ''} onchange="swSet('labeled', this.checked)"> Units are already labeled with their FNSKU</label></div>`;
+  } else if (SW.step === 2) {
+    const radio = (v, label, extra) => `<label class="choice"><input type="radio" name="sw-carrier" value="${v}" ${SW.carrier === v ? 'checked' : ''} onchange="swSet('carrier', this.value); renderShipWizard('input[name=sw-carrier]:checked')"> <span>${label}${extra || ''}</span></label>`;
+    body = `<div class="wz-section"><h4>Ship from</h4><div class="fgrid">
+        <div class="field"><label for="sw-from">Ship-from location</label><select class="inp" id="sw-from" onchange="swSet('shipFrom', this.value)">
+          <option selected>A1 American warehouse</option></select><span class="hint">[Warehouse address]</span></div>
+        <div class="field"><label for="sw-date">Ship date</label><input class="inp" id="sw-date" type="date" value="${esc(SW.shipDate)}" oninput="swSet('shipDate', this.value)" ${inv(e, 'shipDate')}>${fieldErr(e, 'shipDate')}</div>
+      </div><p class="hint">Amazon assigns the fulfillment center (it may split the shipment) when the shipment is created in Seller Central.</p></div>
+      <div class="wz-section"><fieldset class="field"><legend>Carrier</legend>
+        ${radio('spd', 'Amazon Partnered Carrier (UPS)', '<span class="hint" style="display:block">Discounted rates; label cost is billed to the seller account.</span>')}
+        ${radio('own', 'Own carrier with tracking')}
+        ${SW.carrier === 'own' ? `<div class="field" style="margin:0 0 8px 26px"><label for="sw-track">Tracking number (optional now)</label><input class="inp" id="sw-track" value="${esc(SW.tracking)}" oninput="swSet('tracking', this.value)"></div>` : ''}
+        ${radio('ltl', 'LTL freight (pallets)')}
+      </fieldset></div>`;
+  } else {
+    const weightTotal = Math.round(Number(SW.boxes) * Number(SW.weight) * 10) / 10;
+    body = `<div class="wz-section"><h4>Review</h4><div class="table-wrap"><table class="sku-table">
+        <thead><tr><th class="l">SKU</th><th class="l">Product</th><th>Units</th></tr></thead>
+        <tbody>${SW.items.map(i => `<tr><td class="l nw">${esc(i.sku)}</td><td class="l">${esc(i.title.slice(0, 70))}</td><td>${Number(i.units).toLocaleString()}</td></tr>`).join('')}
+        <tr class="fbm-total"><td class="l"><strong>Total</strong></td><td class="l">${SW.boxes} boxes × ${SW.L}×${SW.W}×${SW.H} in · ${weightTotal} lb total</td><td><strong>${total.toLocaleString()}</strong></td></tr></tbody></table></div>
+      <div class="fgrid" style="margin:14px 0 0">
+        <div class="kpi"><div class="kl">Ship date</div><div class="kv" style="font-size:17px">${esc(SW.shipDate)}</div></div>
+        <div class="kpi"><div class="kl">Carrier</div><div class="kv" style="font-size:17px">${esc(swCarrierLabel(SW.carrier))}</div></div>
+        <div class="kpi"><div class="kl">Prep by</div><div class="kv" style="font-size:17px">${esc(SW.prep)}</div></div>
+      </div></div>
+      <div class="wz-section"><h4>What happens next</h4><ul class="checklist">
+        <li><span class="mark todo">1</span>Print FNSKU labels and label every unit${SW.labeled ? ' (marked as already done)' : ''}</li>
+        <li><span class="mark todo">2</span>Print box labels (one per box) after Amazon assigns the fulfillment center</li>
+        <li><span class="mark todo">3</span>Book the carrier: ${esc(swCarrierLabel(SW.carrier))}</li>
+        <li><span class="mark todo">4</span>Enter tracking numbers and mark the shipment as shipped</li></ul></div>`;
+  }
+  if (!SW.created) {
+    const back = SW.step > 0 ? `<button type="button" class="filter-btn" onclick="swBack()">Back</button>` : `<button type="button" class="filter-btn" onclick="closeModal()">Cancel</button>`;
+    const next = SW.step < SW_STEPS.length - 1 ? `<button type="button" class="btn-primary" onclick="swNext()">Next</button>`
+      : `<button type="button" class="btn-primary" onclick="swCreate()">Create shipment draft</button>`;
+    foot = modalFoot(`Step ${SW.step + 1} of ${SW_STEPS.length} · nothing is sent to Amazon`, back + next);
+  }
+  setModal(head + `<div class="modal-body">${body}</div>` + foot, focusSel);
+  swLiveChecks();
+}
+function swCreate() {
+  const d = new Date();
+  const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const seq = (parseInt(lsGet(SHIP_SEQ_KEY, 0), 10) || 0) + 1;
+  lsSet(SHIP_SEQ_KEY, seq);
+  const draft = {
+    id: `A1-FBA-${ymd}-${String(seq).padStart(3, '0')}`, created_at: d.toISOString(), status: 'Draft',
+    items: SW.items.map(i => ({ sku: i.sku, title: i.title, asin: i.asin, units: Number(i.units) })),
+    units: swTotalUnits(), per_box: Number(SW.perBox), boxes: Number(SW.boxes),
+    dims_in: [Number(SW.L), Number(SW.W), Number(SW.H)], weight_lb: Number(SW.weight),
+    total_weight: Math.round(Number(SW.boxes) * Number(SW.weight) * 10) / 10,
+    prep: SW.prep, labeled: SW.labeled, ship_from: SW.shipFrom, ship_date: SW.shipDate,
+    carrier: SW.carrier, tracking: SW.tracking,
+  };
+  const list = readShipments(); list.unshift(draft); writeShipments(list);
+  SW.created = draft;
+  Modal.onClose = () => renderCatalogTab();
+  renderShipWizard('.modal-foot .filter-btn');
+}
+function swDownloadCsv(id) {
+  const d = readShipments().find(x => x.id === id) || (SW && SW.created);
+  if (!d) return;
+  const lines = [['Draft ID', 'SKU', 'ASIN', 'Title', 'Units', 'Units per box', 'Boxes (this SKU)'].join(',')];
+  d.items.forEach(i => lines.push([d.id, i.sku, i.asin, i.title, i.units, d.per_box, Math.ceil(i.units / Math.max(1, d.per_box))].map(csvCell).join(',')));
+  lines.push(['', 'TOTAL', '', `${d.boxes} boxes, ${d.dims_in.join('x')} in, ${d.weight_lb} lb each`, d.units, d.per_box, d.boxes].map(csvCell).join(','));
+  downloadText(`${d.id}-packing-list.csv`, lines.join('\r\n'));
+}
+function setShipmentStatus(id, status) {
+  const list = readShipments(); const d = list.find(x => x.id === id);
+  if (d && SHIP_STATUSES.includes(status)) { d.status = status; writeShipments(list); }
   renderCatalogTab();
 }
-function removeFromShipment(sku) {
-  const s = readShipDraft();
-  delete s[sku];
-  writeShipDraft(s);
+function deleteShipment(id) {
+  if (!confirm(`Delete shipment draft ${id}? This only removes it from this browser.`)) return;
+  writeShipments(readShipments().filter(x => x.id !== id));
   renderCatalogTab();
-}
-function setShipQty(sku, val) {
-  const s = readShipDraft();
-  const n = Math.floor(Number(val));
-  if (!s[sku] || !(n >= 1)) { renderShipmentDraft(); return; }
-  s[sku].qty = n;
-  writeShipDraft(s);
-  renderShipmentDraft();
 }
 function renderShipmentDraft() {
   const box = document.getElementById('ship-draft');
   if (!box) return;
-  const s = readShipDraft();
-  const skus = Object.keys(s);
-  let html = shipStorageOk ? '' : '<div class="insight" style="margin-bottom:10px"><div class="i-dot i-r"></div><div>This browser blocked local storage, so the draft will not be saved after you leave the page.</div></div>';
-  if (!skus.length) {
-    box.innerHTML = html + '<div class="insights"><div class="insight"><div class="i-dot i-g"></div><div>No SKUs in the draft. Use "Setup Shipment" on a row above.</div></div></div>';
+  const list = readShipments();
+  let html = shipStorageOk ? '' : '<div class="insight" style="margin-bottom:10px"><div class="i-dot i-r"></div><div>This browser blocked local storage, so drafts will not be saved after you leave the page.</div></div>';
+  if (!list.length) {
+    box.innerHTML = html + '<div class="insights"><div class="insight"><div class="i-dot i-g"></div><div>No shipment drafts yet. Use "Setup Shipment" on a listing above.</div></div></div>';
     return;
   }
-  const total = skus.reduce((a, k) => a + (s[k].qty || 0), 0);
-  html += `<div class="table-wrap"><table class="sku-table">
-    <thead><tr><th class="l">SKU</th><th>In stock</th><th>Units to send</th><th></th></tr></thead><tbody>`;
-  html += skus.map(k => {
-    const stock = amazonStockFor(k);
-    const arg = esc(JSON.stringify(k));
+  html += `<div class="table-wrap"><table class="sku-table" style="min-width:760px">
+    <thead><tr><th class="l">Draft ID</th><th class="l">Created</th><th class="l">SKUs</th><th>Units</th><th>Boxes</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>`;
+  html += list.map(d => {
+    const a = esc(JSON.stringify(d.id)), sid = 'ship-status-' + domId(d.id);
+    const pill = d.status === 'Shipped' ? 'pill-g' : d.status === 'Ready to ship' ? 'pill-a' : 'pill-b';
     return `<tr>
-      <td class="l nw"><strong>${esc(k)}</strong></td>
-      <td>${stock != null ? stock : '-'}</td>
-      <td><label class="sr-only" for="ship-qty-${esc(k)}">Units to send for ${esc(k)}</label>
-        <input class="qty-input" id="ship-qty-${esc(k)}" type="number" min="1" step="1" value="${s[k].qty}" onchange="setShipQty(${arg}, this.value)"></td>
-      <td><button class="filter-btn" onclick="removeFromShipment(${arg})">Undo</button></td>
+      <td class="l nw"><strong>${esc(d.id)}</strong><div class="sku-sub"><span class="pill ${pill}">${esc(d.status)}</span></div></td>
+      <td class="l nw">${esc(new Date(d.created_at).toLocaleDateString())}<div class="sku-sub">Ships ${esc(d.ship_date || '-')}</div></td>
+      <td class="l">${esc((d.items || []).map(i => i.sku).join(', '))}</td>
+      <td>${(d.units || 0).toLocaleString()}</td>
+      <td>${d.boxes || '-'}</td>
+      <td><label class="sr-only" for="${sid}">Status for ${esc(d.id)}</label>
+        <select class="inp" id="${sid}" style="min-height:36px;padding:5px 8px;width:auto" onchange="setShipmentStatus(${a}, this.value)">
+        ${SHIP_STATUSES.map(s => `<option ${s === d.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td class="nw"><span class="row-actions"><button class="filter-btn" onclick="swDownloadCsv(${a})">CSV</button>
+        <button class="filter-btn" onclick="deleteShipment(${a})" aria-label="Delete ${esc(d.id)}">Delete</button></span></td>
     </tr>`;
   }).join('');
-  html += `<tr><td class="l"><strong>Total</strong></td><td></td><td><strong>${total.toLocaleString()}</strong></td><td></td></tr></tbody></table></div>`;
-  box.innerHTML = html;
+  box.innerHTML = html + '</tbody></table></div>';
+}
+
+// ---- Listing builder (Opportunities tab) ----
+let LW = null; // listing wizard state
+let oppRowsBySku = {};
+const LW_STEPS = ['Identity', 'Content', 'Images', 'Offer', 'Review'];
+const PRODUCT_TYPES = ['Cleaning supplies', 'Wipes', 'Personal care', 'Janitorial & sanitation', 'Other'];
+const IMG_STORE_MAX = 200 * 1024; // keep data URLs out of localStorage above ~200 KB
+function gtinValid(code) {
+  const s = String(code || '').replace(/\s|-/g, '');
+  if (!/^\d+$/.test(s) || ![8, 12, 13, 14].includes(s.length)) return false;
+  const digits = s.split('').map(Number), check = digits.pop();
+  const sum = digits.reverse().reduce((a, d, i) => a + d * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === check;
+}
+function byteLen(s) { return new TextEncoder().encode(s || '').length; }
+function openListingWizard(sku) {
+  const r = oppRowsBySku[sku] || { sku };
+  const saved = (readOppQueue()[sku] || {}).listing;
+  openModal('opp-btn-' + domId(sku));
+  LW = Object.assign({
+    sku, internal: r.title || sku, cogs: r.cogs, brand: 'A1 American', ptype: '', gtin: '', exempt: false,
+    title: '', bullets: ['', '', '', '', ''], desc: '', terms: '',
+    main: null, mainName: '', mainW: 0, mainH: 0, mainWhite: null, mainAttached: false,
+    extras: [], price: r.retail_price != null ? String(r.retail_price) : '', fulfil: 'FBA', condition: 'New', qty: '',
+  }, saved || {}, { step: 0, errs: {}, saved: false });
+  if (!Array.isArray(LW.bullets) || LW.bullets.length !== 5) LW.bullets = ['', '', '', '', ''];
+  renderListingWizard();
+}
+function lwSet(field, value) { LW[field] = value; lwLive(); }
+function lwSetBullet(i, v) { LW.bullets[i] = v; lwLive(); }
+function lwLive() {
+  const setC = (id, n, max, unit) => { const el = document.getElementById(id); if (!el) return;
+    el.textContent = `${n} / ${max}${unit || ''}`; el.classList.toggle('over', n > max); };
+  setC('lw-c-title', (LW.title || '').length, 200);
+  LW.bullets.forEach((b, i) => setC('lw-c-b' + i, (b || '').length, 500));
+  setC('lw-c-desc', (LW.desc || '').length, 2000);
+  setC('lw-c-terms', byteLen(LW.terms), 249, ' bytes');
+  const g = document.getElementById('lw-gtin-state');
+  if (g) {
+    const s = (LW.gtin || '').trim();
+    g.innerHTML = LW.exempt ? '<span class="okline">Exemption requested: no GTIN needed</span>'
+      : !s ? '<span class="hint">12-digit UPC or 13-digit EAN</span>'
+      : gtinValid(s) ? '<span class="okline">Valid check digit</span>' : '<span class="err">Check digit doesn’t match. Re-check the code.</span>';
+  }
+  const m = document.getElementById('lw-margin');
+  if (m) {
+    const p = Number(LW.price), c = Number(LW.cogs) || 0;
+    if (p > 0) { const net = p - p * 0.15 - c; m.innerHTML = `<div class="kv ${net >= 0 ? '' : 'dn'}" style="font-size:20px">${fmt(net, 2)}</div><div class="kd neu">${(net / p * 100).toFixed(1)}% · estimate: price − 15% referral − COGS, before FBA or shipping fees</div>`; }
+    else m.innerHTML = '<div class="kv" style="font-size:20px">-</div><div class="kd neu">Enter a price</div>';
+  }
+}
+function lwImage(input, slot) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\/(jpeg|png|gif|webp|tiff)$/.test(file.type)) { alert('Choose a JPEG, PNG, GIF, WEBP or TIFF image.'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const url = reader.result;
+    const img = new Image();
+    img.onload = () => {
+      if (slot === 'main') {
+        LW.main = url; LW.mainName = file.name; LW.mainW = img.naturalWidth; LW.mainH = img.naturalHeight; LW.mainAttached = true;
+        LW.mainWhite = lwCornersWhite(img);
+      } else {
+        LW.extras[slot] = { name: file.name, url, w: img.naturalWidth, h: img.naturalHeight };
+      }
+      renderListingWizard(slot === 'main' ? '#lw-main' : '#lw-x' + slot);
+    };
+    img.src = url;
+  };
+  reader.readAsDataURL(file);
+}
+function lwCornersWhite(img) {
+  // Samples the edges of the image locally (never uploaded): pure white background check
+  try {
+    const c = document.createElement('canvas'), w = 64, h = Math.max(1, Math.round(64 * img.naturalHeight / img.naturalWidth));
+    c.width = w; c.height = h; const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+    const px = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1], [w >> 1, 0], [w >> 1, h - 1], [0, h >> 1], [w - 1, h >> 1]];
+    return px.every(([x, y]) => { const d = ctx.getImageData(x, y, 1, 1).data; return d[0] >= 248 && d[1] >= 248 && d[2] >= 248; });
+  } catch (e) { return null; }
+}
+function lwClearImage(slot) {
+  if (slot === 'main') { LW.main = null; LW.mainName = ''; LW.mainW = 0; LW.mainH = 0; LW.mainWhite = null; LW.mainAttached = false; }
+  else LW.extras[slot] = null;
+  renderListingWizard(slot === 'main' ? '#lw-main' : '#lw-x' + slot);
+}
+function lwReadiness() {
+  const items = [
+    ['GTIN (UPC/EAN) or exemption', LW.exempt || gtinValid(LW.gtin), 20],
+    ['Title', (LW.title || '').trim().length >= 20, 20],
+    ['At least 3 bullet points', LW.bullets.filter(b => (b || '').trim()).length >= 3, 15],
+    ['Description', (LW.desc || '').trim().length >= 50, 15],
+    ['Main image', !!(LW.main || LW.mainAttached), 15],
+    ['Price', Number(LW.price) > 0, 15],
+  ];
+  const score = items.reduce((a, [, ok, w]) => a + (ok ? w : 0), 0);
+  return { score, items, missing: items.filter(([, ok]) => !ok).map(([l]) => l) };
+}
+function lwValidate() {
+  const e = {};
+  if (LW.step === 0) {
+    if (!LW.ptype) e.ptype = 'Choose a product type.';
+    if (!LW.exempt && !gtinValid(LW.gtin)) e.gtin = (LW.gtin || '').trim() ? 'This UPC/EAN fails the check-digit test.' : 'Enter a UPC/EAN, or request a GTIN exemption.';
+  }
+  if (LW.step === 1) {
+    if (!(LW.title || '').trim()) e.title = 'Title is required.';
+    else if (LW.title.length > 200) e.title = 'Title must be 200 characters or fewer.';
+    LW.bullets.forEach((b, i) => { if ((b || '').length > 500) e['b' + i] = 'Keep each bullet to 500 characters.'; });
+    if ((LW.desc || '').length > 2000) e.desc = 'Description must be 2,000 characters or fewer.';
+    if (byteLen(LW.terms) > 249) e.terms = 'Search terms must be 249 bytes or fewer.';
+  }
+  if (LW.step === 3) {
+    if (!(Number(LW.price) > 0)) e.price = 'Enter a price above $0.';
+    if (LW.qty !== '' && !(Number.isInteger(Number(LW.qty)) && Number(LW.qty) >= 0)) e.qty = 'Quantity must be a whole number.';
+  }
+  return e;
+}
+function lwNext() {
+  LW.errs = lwValidate();
+  if (Object.keys(LW.errs).length) { renderListingWizard('[aria-invalid="true"]'); return; }
+  LW.step++; renderListingWizard();
+}
+function lwBack() { LW.errs = {}; LW.step = Math.max(0, LW.step - 1); renderListingWizard(); }
+function renderListingWizard(focusSel) {
+  const e = LW.errs;
+  const head = modalHead('Opportunities · Add to Amazon', LW.saved ? 'Listing draft saved' : 'Create Amazon listing', LW.saved ? null : LW_STEPS, LW.step);
+  let body = '', foot = '';
+  const counter = (id, n, max, unit) => `<div class="counter ${n > max ? 'over' : ''}" id="${id}" aria-live="polite">${n} / ${max}${unit || ''}</div>`;
+  if (LW.saved) {
+    const r = lwReadiness();
+    body = `<div class="wz-section" role="status"><div class="modal-kicker">${esc(LW.sku)}</div>
+      <div class="draft-id">${r.score}% ready</div><div class="ready-meter" aria-hidden="true"><div style="width:${r.score}%"></div></div>
+      <div style="margin:8px 0 0"><span class="pill pill-b">Draft</span></div></div>
+      ${r.missing.length ? `<div class="wz-section"><h4>Still needed before it can go live</h4><ul class="checklist">${r.missing.map(m => `<li><span class="mark no">Missing</span>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+      <p class="hint">${esc(V2_NOTE)}</p>`;
+    foot = modalFoot('', `<button type="button" class="btn-primary" onclick="closeModal()">Done</button>`);
+  } else if (LW.step === 0) {
+    body = `<div class="wz-section"><h4>Product identity</h4><div class="fgrid">
+        <div class="field"><label for="lw-sku">Seller SKU</label><input class="inp" id="lw-sku" value="${esc(LW.sku)}" readonly></div>
+        <div class="field"><label for="lw-brand">Brand</label><input class="inp" id="lw-brand" value="${esc(LW.brand)}" oninput="lwSet('brand', this.value)"></div>
+        <div class="field"><label for="lw-ptype">Product type</label><select class="inp" id="lw-ptype" onchange="lwSet('ptype', this.value)" ${inv(e, 'ptype')}>
+          <option value="">Choose…</option>${PRODUCT_TYPES.map(t => `<option ${LW.ptype === t ? 'selected' : ''}>${t}</option>`).join('')}</select>${fieldErr(e, 'ptype')}</div>
+      </div>
+      <p class="hint">Internal name: ${esc(LW.internal)}</p></div>
+      <div class="wz-section"><h4>Product ID</h4><div class="fgrid" style="margin-bottom:6px">
+        <div class="field"><label for="lw-gtin">UPC / EAN (GTIN)</label><input class="inp" id="lw-gtin" inputmode="numeric" autocomplete="off" value="${esc(LW.gtin)}" oninput="lwSet('gtin', this.value)" ${LW.exempt ? 'disabled' : ''} ${inv(e, 'gtin')}>
+          <div id="lw-gtin-state"></div>${fieldErr(e, 'gtin')}</div></div>
+        <label class="choice"><input type="checkbox" ${LW.exempt ? 'checked' : ''} onchange="lwSet('exempt', this.checked); renderListingWizard('#lw-exempt')" id="lw-exempt"> Request a GTIN exemption instead (brand-registered products without a barcode)</label></div>`;
+  } else if (LW.step === 1) {
+    body = `<div class="wz-section"><h4>Listing copy</h4>
+      <div class="field" style="margin-bottom:14px"><label for="lw-title">Title</label><input class="inp" id="lw-title" maxlength="200" value="${esc(LW.title)}" oninput="lwSet('title', this.value)" placeholder="Brand + product + key feature + size/count" ${inv(e, 'title')}>
+        ${counter('lw-c-title', (LW.title || '').length, 200)}${fieldErr(e, 'title')}</div>
+      ${LW.bullets.map((b, i) => `<div class="field" style="margin-bottom:10px"><label for="lw-b${i}">Bullet point ${i + 1}</label>
+        <input class="inp" id="lw-b${i}" maxlength="500" value="${esc(b)}" oninput="lwSetBullet(${i}, this.value)" ${inv(e, 'b' + i)}>${counter('lw-c-b' + i, (b || '').length, 500)}${fieldErr(e, 'b' + i)}</div>`).join('')}
+      <div class="field" style="margin-bottom:14px"><label for="lw-desc">Description</label><textarea class="inp" id="lw-desc" maxlength="2000" oninput="lwSet('desc', this.value)" ${inv(e, 'desc')}>${esc(LW.desc)}</textarea>
+        ${counter('lw-c-desc', (LW.desc || '').length, 2000)}${fieldErr(e, 'desc')}</div>
+      <div class="field"><label for="lw-terms">Backend search terms</label><input class="inp" id="lw-terms" value="${esc(LW.terms)}" oninput="lwSet('terms', this.value)" placeholder="Words shoppers search, not already in the title; no commas needed" ${inv(e, 'terms')}>
+        ${counter('lw-c-terms', byteLen(LW.terms), 249, ' bytes')}${fieldErr(e, 'terms')}</div></div>`;
+  } else if (LW.step === 2) {
+    const longest = Math.max(LW.mainW, LW.mainH);
+    const mark = (ok) => ok == null ? '<span class="mark todo">Check</span>' : ok ? '<span class="mark yes">Pass</span>' : '<span class="mark no">Fail</span>';
+    body = `<div class="wz-section"><h4>Main image</h4>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div class="img-prev">${LW.main ? `<img src="${LW.main}" alt="Main image preview">` : LW.mainAttached ? 'Image attached<br>(re-select to preview)' : 'No image yet'}</div>
+        <div style="flex:1 1 260px">
+          <div class="field" style="margin-bottom:10px"><label for="lw-main">Choose main image</label>
+            <input class="inp" id="lw-main" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/tiff" onchange="lwImage(this, 'main')">
+            <span class="hint">Previewed on this device only; never uploaded.${LW.mainName ? ' Selected: ' + esc(LW.mainName) : ''}</span></div>
+          <ul class="checklist" aria-label="Main image requirements">
+            <li>${mark(LW.main || LW.mainAttached ? LW.mainWhite : null)}Pure white background (RGB 255,255,255)${LW.main && LW.mainWhite === false ? ' — edges aren’t white' : ''}</li>
+            <li>${mark(LW.mainW ? longest >= 1000 : null)}At least 1000 px on the longest side${LW.mainW ? ` — ${LW.mainW}×${LW.mainH}px` : ''}</li>
+            <li>${mark(null)}Product fills about 85% of the frame, no text or watermarks</li></ul>
+          ${LW.main || LW.mainAttached ? '<button type="button" class="filter-btn" style="margin-top:8px" onclick="lwClearImage(\'main\')">Remove main image</button>' : ''}
+        </div></div></div>
+      <div class="wz-section"><h4>Additional images (up to 6)</h4><div class="img-grid">
+        ${[0, 1, 2, 3, 4, 5].map(i => { const x = LW.extras[i]; return `<div class="field">
+          <div class="img-prev">${x && x.url ? `<img src="${x.url}" alt="Additional image ${i + 1} preview">` : x ? 'Attached' : `Slot ${i + 1}`}</div>
+          <label class="sr-only" for="lw-x${i}">Additional image ${i + 1}</label>
+          <input id="lw-x${i}" type="file" accept="image/*" style="font-size:11px;max-width:100%" onchange="lwImage(this, ${i})">
+          ${x ? `<button type="button" class="filter-btn" onclick="lwClearImage(${i})" aria-label="Remove additional image ${i + 1}">Remove</button>` : ''}</div>`; }).join('')}
+      </div><p class="hint" style="margin-top:8px">Lifestyle, dimensions, in-use and packaging shots. Previews only.</p></div>`;
+  } else if (LW.step === 3) {
+    body = `<div class="wz-section"><h4>Offer</h4><div class="fgrid">
+        <div class="field"><label for="lw-price">Price (USD)</label><input class="inp" id="lw-price" type="number" min="0" step="0.01" value="${esc(LW.price)}" oninput="lwSet('price', this.value)" ${inv(e, 'price')}>${fieldErr(e, 'price')}</div>
+        <div class="field"><span class="flabel">Most recent COGS</span><div class="kpi" style="padding:10px 12px"><div class="kv" style="font-size:20px">${money2(LW.cogs)}</div><div class="kd neu">From the opportunities data</div></div></div>
+        <div class="field"><span class="flabel">Estimated margin</span><div class="kpi" style="padding:10px 12px" id="lw-margin" aria-live="polite"></div></div>
+      </div><div class="fgrid">
+        <fieldset class="field"><legend>Fulfillment</legend>
+          <label class="choice"><input type="radio" name="lw-ful" value="FBA" ${LW.fulfil === 'FBA' ? 'checked' : ''} onchange="lwSet('fulfil', this.value)"> FBA (Amazon ships)</label>
+          <label class="choice"><input type="radio" name="lw-ful" value="FBM" ${LW.fulfil === 'FBM' ? 'checked' : ''} onchange="lwSet('fulfil', this.value)"> FBM (our warehouse ships)</label></fieldset>
+        <div class="field"><label for="lw-cond">Condition</label><select class="inp" id="lw-cond"><option selected>New</option></select></div>
+        <div class="field"><label for="lw-qty">Quantity${LW.fulfil === 'FBA' ? ' (set by FBA once received)' : ''}</label><input class="inp" id="lw-qty" type="number" min="0" step="1" value="${esc(LW.qty)}" oninput="lwSet('qty', this.value)" ${inv(e, 'qty')}>${fieldErr(e, 'qty')}</div>
+      </div></div>`;
+  } else {
+    const r = lwReadiness();
+    body = `<div class="wz-section"><h4>Listing readiness</h4>
+      <div class="draft-id">${r.score}%</div><div class="ready-meter" aria-hidden="true"><div style="width:${r.score}%"></div></div>
+      <ul class="checklist" style="margin-top:10px">${r.items.map(([l, ok]) => `<li><span class="mark ${ok ? 'yes' : 'no'}">${ok ? 'Done' : 'Missing'}</span>${esc(l)}</li>`).join('')}</ul></div>
+      <div class="wz-section"><h4>Preview</h4>
+      <div style="display:flex;gap:16px;flex-wrap:wrap"><div class="img-prev">${LW.main ? `<img src="${LW.main}" alt="Main image preview">` : 'No main image'}</div>
+      <div style="flex:1 1 260px"><div class="sku-name" style="font-size:15px">${esc(LW.title || 'No title yet')}</div>
+        <div class="hint">by ${esc(LW.brand)} · ${esc(LW.ptype || 'No product type')} · ${LW.exempt ? 'GTIN exemption' : esc(LW.gtin || 'No GTIN')}</div>
+        <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--brand-navy);margin:6px 0">${Number(LW.price) > 0 ? fmt(Number(LW.price), 2) : '-'}</div>
+        <ul style="padding-left:18px;font-size:12px">${LW.bullets.filter(b => (b || '').trim()).map(b => `<li>${esc(b)}</li>`).join('') || '<li class="hint">No bullet points yet</li>'}</ul></div></div></div>`;
+  }
+  if (!LW.saved) {
+    const back = LW.step > 0 ? `<button type="button" class="filter-btn" onclick="lwBack()">Back</button>` : `<button type="button" class="filter-btn" onclick="closeModal()">Cancel</button>`;
+    const next = LW.step < LW_STEPS.length - 1 ? `<button type="button" class="btn-primary" onclick="lwNext()">Next</button>`
+      : `<button type="button" class="btn-primary" onclick="lwSave()">Save listing draft</button>`;
+    foot = modalFoot(`Step ${LW.step + 1} of ${LW_STEPS.length} · nothing is sent to Amazon`, back + next);
+  }
+  setModal(head + `<div class="modal-body">${body}</div>` + foot, focusSel);
+  lwLive();
+}
+function lwSave() {
+  const r = lwReadiness();
+  const listing = {};
+  ['brand', 'ptype', 'gtin', 'exempt', 'title', 'bullets', 'desc', 'terms', 'mainName', 'mainW', 'mainH', 'mainWhite', 'price', 'fulfil', 'condition', 'qty'].forEach(k => listing[k] = LW[k]);
+  listing.mainAttached = !!(LW.main || LW.mainAttached);
+  listing.main = LW.main && LW.main.length <= IMG_STORE_MAX ? LW.main : null;
+  listing.extras = (LW.extras || []).map(x => x ? { name: x.name, url: x.url && x.url.length <= IMG_STORE_MAX / 2 ? x.url : null } : null);
+  const q = readOppQueue();
+  q[LW.sku] = { status: 'draft', queued_at: new Date().toISOString(), readiness: r.score, missing: r.missing, listing };
+  oppStorageOk = writeOppQueue(q);
+  if (!oppStorageOk) { // storage full: retry without image data
+    listing.main = null; listing.extras = listing.extras.map(x => x ? { name: x.name, url: null } : null);
+    oppStorageOk = writeOppQueue(q);
+  }
+  LW.saved = true;
+  Modal.onClose = () => renderOpportunitiesTab();
+  renderListingWizard('.modal-foot .btn-primary');
 }
 
 // ---- Opportunities draft queue: localStorage only, never sent anywhere ----
@@ -3022,21 +3592,25 @@ async function renderOpportunitiesTab() {
 
   const q = readOppQueue();
   const rows = (data.rows || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+  oppRowsBySku = Object.fromEntries(rows.map(r => [r.sku, r]));
 
   tbody.innerHTML = rows.map(r => {
     const grade = r.grade || gradeFor(r.score || 0);
-    const queued = !!q[r.sku];
+    const draft = q[r.sku];
     const skuArg = esc(JSON.stringify(String(r.sku)));
+    const bid = 'opp-btn-' + domId(r.sku);
     let action;
     if (r.blocked) {
       action = `<span class="blocked-note">Blocked: ${esc(r.blocked_reason || 'reason not given')}</span>`;
-    } else if (queued) {
-      action = `<span class="row-actions"><span class="pill pill-b">Queued (draft)</span>
-        <button class="filter-btn" onclick="undoOpp(${skuArg})" aria-label="Undo queue for ${esc(r.title)}">Undo</button></span>`;
+    } else if (draft) {
+      const pct = draft.readiness != null ? ` · ${draft.readiness}% ready` : '';
+      action = `<span class="row-actions"><span class="pill ${draft.readiness === 100 ? 'pill-g' : 'pill-b'}">Draft${pct}</span>
+        <button class="filter-btn" id="${bid}" onclick="openListingWizard(${skuArg})" aria-label="Edit listing draft for ${esc(r.title)}">Edit</button>
+        <button class="filter-btn" onclick="undoOpp(${skuArg})" aria-label="Undo listing draft for ${esc(r.title)}">Undo</button></span>`;
     } else if (r.status === 'pushed') {
       action = '<span class="pill pill-g">Pushed</span>';
     } else {
-      action = `<button class="btn-primary" onclick="queueOpp(${skuArg})" aria-label="Add ${esc(r.title)} to Amazon draft queue">Add to Amazon</button>`;
+      action = `<button class="btn-primary" id="${bid}" onclick="openListingWizard(${skuArg})" aria-label="Add ${esc(r.title)} to Amazon: open listing builder">Add to Amazon</button>`;
     }
     return `<tr>
       <td class="l"><span class="sku-name">${esc(r.title)}</span></td>
@@ -3054,8 +3628,16 @@ async function renderOpportunitiesTab() {
   let html = '';
   if (!oppStorageOk) html += '<div class="insight"><div class="i-dot i-r"></div><div>This browser blocked local storage, so the queue will not be saved after you leave the page.</div></div>';
   html += queuedSkus.length
-    ? queuedSkus.map(s => `<div class="insight"><div class="i-dot i-a"></div><div><strong>${esc(byS[s].title)}</strong> (${esc(s)}) · queued ${esc(new Date(q[s].queued_at).toLocaleString())} · <button class="filter-btn" onclick="undoOpp(${esc(JSON.stringify(s))})">Undo</button></div></div>`).join('')
-    : '<div class="insight"><div class="i-dot i-g"></div><div>Nothing queued. Drafts stay here until a backend can create and validate Amazon listings (not built yet).</div></div>';
+    ? queuedSkus.map(s => {
+        const d = q[s], a = esc(JSON.stringify(s));
+        const ready = d.readiness != null ? `<strong>${d.readiness}% ready</strong>` : 'readiness not checked';
+        const miss = (d.missing || []).length ? ` · Missing: ${d.missing.map(esc).join(', ')}` : (d.readiness === 100 ? ' · Ready to submit in V2' : '');
+        return `<div class="insight"><div class="i-dot ${d.readiness === 100 ? 'i-g' : 'i-a'}"></div><div><strong>${esc(byS[s].title)}</strong> (${esc(s)}) · ${ready}${miss}
+          <div class="sku-sub">Saved ${esc(new Date(d.queued_at).toLocaleString())}</div>
+          <span class="row-actions" style="justify-content:flex-start;margin-top:4px"><button class="filter-btn" onclick="openListingWizard(${a})">Edit</button>
+          <button class="filter-btn" onclick="undoOpp(${a})">Undo</button></span></div></div>`;
+      }).join('')
+    : '<div class="insight"><div class="i-dot i-g"></div><div>No listing drafts yet. Use "Add to Amazon" on an item above. Drafts are saved in this browser; submitting to Amazon is connected in V2.</div></div>';
   box.innerHTML = html;
 }
 
