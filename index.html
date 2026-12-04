@@ -208,6 +208,10 @@
   .fbm-filter select { font: inherit; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--text);
                        background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
   .sku-table tr.fbm-total td { border-top: 2px solid var(--border2); background: var(--surface2); }
+  .link-btn { background: none; border: none; padding: 0; font: inherit; font-weight: 600; color: var(--brand-navy);
+              text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; min-height: 24px; }
+  .acc-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .acc-check input { width: 18px; height: 18px; accent-color: var(--brand-navy); }
 
   /* Wizards (Create FBA shipment, Create Amazon listing): drafts only, nothing is sent to Amazon */
   body.modal-open { overflow: hidden; }
@@ -342,6 +346,7 @@
     <button class="tab" data-tab="trends" onclick="switchTab('trends')">Trends</button>
     <button class="tab" data-tab="profitability" onclick="switchTab('profitability')">Profitability</button>
     <button class="tab" data-tab="fbm" onclick="switchTab('fbm')">FBM Profitability</button>
+    <button class="tab" data-tab="accounting" onclick="switchTab('accounting')">Accounting</button>
     <button class="tab" data-tab="inventory" onclick="switchTab('inventory')">Inventory</button>
     <button class="tab" data-tab="catalog" onclick="switchTab('catalog')">Amazon Catalog</button>
     <button class="tab" data-tab="opportunities" onclick="switchTab('opportunities')">Opportunities</button>
@@ -780,6 +785,49 @@
 
   </div>
 
+  <!-- ============ TAB: ACCOUNTING & RECONCILIATION ============ -->
+  <div class="tab-panel" id="tab-accounting">
+    <div class="sl">Accounting &amp; reconciliation <span class="neu" id="acc-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
+
+    <div class="goal-row">
+      <div class="card">
+        <h3>Previous statement</h3>
+        <div class="cs" id="acc-prev-period">—</div>
+        <div class="fbm-profit"><span class="kl">Payout</span><span class="fbm-profit-v" id="acc-prev-payout">—</span><span class="kd" id="acc-prev-deposit"></span></div>
+        <div class="row-actions" style="justify-content:flex-start;margin-bottom:14px" id="acc-prev-actions"></div>
+        <label class="acc-check"><input type="checkbox" id="acc-prev-reconciled" onchange="toggleReconciled(this.dataset.id, this.checked)"> Matched to bank deposit <span class="neu">(saved in this browser)</span></label>
+      </div>
+      <div class="card">
+        <h3>What made up the payout</h3>
+        <div class="cs">Grouped from the statement's lines. Full detail is in the downloaded statement.</div>
+        <div class="fbm-grid" id="acc-prev-grid"></div>
+        <div class="cs" style="margin:10px 0 0" id="acc-prev-diff"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h3>All settlement statements</h3>
+      <div class="cs">Amazon pays out about every 14 days. Each statement is the same file Seller Central offers under Payments → Reports Repository.</div>
+      <div class="table-wrap"><table class="sku-table wide" style="min-width:860px">
+        <thead><tr>
+          <th class="l">Settlement period</th><th class="l">Deposit date</th><th>Sales</th><th>Fees</th><th>Refunds</th><th>Other</th><th>Payout</th><th class="l">Reconciled</th><th>Download</th>
+        </tr></thead>
+        <tbody id="acc-tbody"><tr><td colspan="9" class="l neu">Loading…</td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h3 id="acc-lines-title">Statement lines</h3>
+      <div class="cs">Totals by transaction type and description, for invoicing and journal entries.</div>
+      <div class="table-wrap"><table class="sku-table" style="min-width:560px">
+        <thead><tr><th class="l">Transaction type</th><th class="l">Amount type</th><th class="l">Description</th><th>Amount</th></tr></thead>
+        <tbody id="acc-lines"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;"><div class="insights" id="acc-notes"></div></div>
+  </div>
+
   <!-- ============ TAB: FBM PROFITABILITY ============ -->
   <div class="tab-panel" id="tab-fbm">
     <div class="sl">FBM profitability <span class="neu" id="fbm-synced" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
@@ -1195,6 +1243,7 @@ function switchTab(name) {
   if (name === 'coo' && globalData) { buildPeriodBar('coo-period-bar','coo'); }
   if (name === 'catalog') renderCatalogTab();
   if (name === 'fbm') renderFbmTab();
+  if (name === 'accounting') renderAccountingTab();
   if (name === 'opportunities') renderOpportunitiesTab();
 }
 
@@ -2861,6 +2910,105 @@ async function renderCatalogTab() {
   renderShipmentDraft();
 }
 let catalogRows = {};
+
+// ============ ACCOUNTING & RECONCILIATION ============
+// Reads data/statements/index.json (written by statements_sync.py). Nothing here calls Amazon.
+let accStatements = [];
+let accSelected = null;
+const ACC_REC_KEY = 'a1.accounting.reconciled.v1';
+function readReconciled() { try { return JSON.parse(localStorage.getItem(ACC_REC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function toggleReconciled(id, on) {
+  const r = readReconciled();
+  if (on) r[id] = new Date().toISOString(); else delete r[id];
+  try { localStorage.setItem(ACC_REC_KEY, JSON.stringify(r)); } catch (e) {}
+  renderAccountingTable();
+}
+function accDate(s) {
+  if (!s) return '—';
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return MONTHS_SHORT[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+  return String(s).split(' ')[0];
+}
+function accPeriod(s) { return accDate(s.start) + ' – ' + accDate(s.end); }
+function accOther(b) { return (b.other || 0) + (b.promotions || 0) + (b.tax || 0); }
+function downloadAccSummary(id) {
+  const s = accStatements.find(x => x.settlement_id === id);
+  if (!s) return;
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Settlement ID', s.settlement_id], ['Period start', s.start], ['Period end', s.end],
+    ['Deposit date', s.deposit_date], ['Currency', s.currency], ['Payout', s.payout], [],
+    ['Transaction type', 'Amount type', 'Description', 'Amount'],
+    ...(s.lines || []).map(l => [l.transaction_type, l.amount_type, l.description, l.amount])];
+  downloadText('A1-Amazon-settlement-' + s.settlement_id + '-summary.csv', rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
+}
+function accButtons(s, primary) {
+  const id = esc(JSON.stringify(String(s.settlement_id)));
+  const file = s.file ? `<a class="${primary ? 'btn-primary' : 'filter-btn'}" style="text-decoration:none;display:inline-flex;align-items:center" href="data/statements/${encodeURIComponent(s.file)}" download="A1-Amazon-settlement-${esc(s.settlement_id)}.txt">${primary ? 'Download statement' : 'Statement'}</a>` : '';
+  return `<span class="row-actions">${file}<button class="filter-btn" onclick="downloadAccSummary(${id})">${primary ? 'Download summary (CSV)' : 'CSV'}</button></span>`;
+}
+function selectStatement(id) {
+  accSelected = id;
+  const s = accStatements.find(x => x.settlement_id === id);
+  safeSet('acc-lines-title', s ? 'Statement lines · ' + accPeriod(s) : 'Statement lines');
+  document.getElementById('acc-lines').innerHTML = s && (s.lines || []).length
+    ? s.lines.map(l => `<tr><td class="l">${esc(l.transaction_type)}</td><td class="l">${esc(l.amount_type)}</td><td class="l">${esc(l.description)}</td><td class="${l.amount < 0 ? 'dn' : ''}">${money2(l.amount)}</td></tr>`).join('')
+      + `<tr class="fbm-total"><td class="l"><strong>Payout</strong></td><td></td><td></td><td><strong>${money2(s.payout)}</strong></td></tr>`
+    : '<tr><td colspan="4" class="l neu">No statement selected.</td></tr>';
+  renderAccountingTable();
+}
+function renderAccountingTable() {
+  const rec = readReconciled();
+  document.getElementById('acc-tbody').innerHTML = accStatements.length ? accStatements.map(s => {
+    const b = s.buckets || {};
+    const id = esc(JSON.stringify(String(s.settlement_id)));
+    const sel = s.settlement_id === accSelected;
+    return `<tr${sel ? ' style="background:var(--surface2)"' : ''}>
+      <td class="l nw"><button class="link-btn" onclick="selectStatement(${id})" aria-pressed="${sel}">${esc(accPeriod(s))}</button><div class="sku-sub">ID ${esc(s.settlement_id)} · ${s.orders || 0} orders</div></td>
+      <td class="l nw">${esc(accDate(s.deposit_date))}</td>
+      <td>${money2(b.sales)}</td><td>${money2(b.fees)}</td><td>${money2(b.refunds)}</td><td>${money2(accOther(b))}</td>
+      <td><strong>${money2(s.payout)}</strong></td>
+      <td class="l nw">${rec[s.settlement_id] ? '<span class="pill pill-g">Matched</span>' : '<span class="pill pill-a">Open</span>'}</td>
+      <td class="nw">${accButtons(s, false)}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="9" class="l neu">No statements yet.</td></tr>';
+  const prev = accStatements[0];
+  const chk = document.getElementById('acc-prev-reconciled');
+  if (prev) { chk.dataset.id = prev.settlement_id; chk.checked = !!rec[prev.settlement_id]; chk.disabled = false; }
+  else { chk.disabled = true; }
+}
+async function renderAccountingTab() {
+  let data;
+  try { data = await loadJson('data/statements/index.json'); } catch (e) { data = { statements: [] }; }
+  accStatements = (data.statements || []).slice().sort((a, b) => String(b.end).localeCompare(String(a.end)));
+  safeSet('acc-synced', data._generated_at ? 'Updated ' + new Date(data._generated_at).toLocaleString() : '');
+  const prev = accStatements[0];
+  if (prev) {
+    const b = prev.buckets || {};
+    safeSet('acc-prev-period', accPeriod(prev) + ' · settlement ' + prev.settlement_id);
+    const pv = document.getElementById('acc-prev-payout');
+    pv.textContent = fmt(prev.payout, 2); pv.className = 'fbm-profit-v' + (prev.payout < 0 ? ' dn' : '');
+    safeSet('acc-prev-deposit', 'deposited ' + accDate(prev.deposit_date));
+    document.getElementById('acc-prev-actions').innerHTML = accButtons(prev, true);
+    const cell = (label, v) => `<div class="kpi"><div class="kl">${label}</div><div class="kv">${fmt(v || 0, 0)}</div></div>`;
+    document.getElementById('acc-prev-grid').innerHTML = cell('Sales', b.sales) + cell('Amazon fees', b.fees) +
+      cell('Refunds', b.refunds) + cell('Promotions', b.promotions) + cell('Sales tax', b.tax) + cell('Other', b.other);
+    safeSet('acc-prev-diff', Math.abs(prev.difference || 0) >= 0.01
+      ? `Lines differ from the payout by ${fmt(prev.difference, 2)}; check the statement.`
+      : 'Lines add up to the payout.');
+  } else {
+    safeSet('acc-prev-period', 'No statements yet');
+    document.getElementById('acc-prev-actions').innerHTML = '';
+    document.getElementById('acc-prev-grid').innerHTML = '';
+    safeSet('acc-prev-diff', '');
+  }
+  const notes = [];
+  if (!data._generated_at) notes.push(['a', 'Statements appear after the next daily sync (11:00 UTC), or run the workflow in GitHub Actions now. The SP-API app needs the "Finance and Accounting" role.']);
+  notes.push(['g', 'Statements are Amazon’s settlement reports, saved as Amazon sends them (tab-separated text that opens in Excel). The CSV summary groups the lines by transaction type for invoicing and journal entries.']);
+  notes.push(['a', 'Sales tax that Amazon collects and pays for us is shown separately; it is not revenue. "Matched to bank deposit" is saved in this browser only.']);
+  document.getElementById('acc-notes').innerHTML = notes.map(([t, txt]) =>
+    `<div class="insight"><div class="i-dot i-${t}"></div><div>${txt}</div></div>`).join('');
+  selectStatement(accSelected && accStatements.some(s => s.settlement_id === accSelected) ? accSelected : (prev ? prev.settlement_id : null));
+}
 
 // ============ FBM PROFITABILITY ============
 // Reads data/fbm.json (written by sync.py via fbm.py). Nothing here calls Amazon.
