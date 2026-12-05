@@ -1,231 +1,27 @@
 {
-    "_sample":  true,
-    "_note":  "FAKE sample AWD stock until catalog_sync.py syncs Amazon Warehousing \u0026 Distribution inventory (needs the \"Amazon Warehousing and Distribution\" SP-API role).",
-    "_synced_at":  null,
-    "rows":  [
-                 {
-                     "sku":  "BLKGG90X90PLAT",
-                     "awd_on_hand":  2,
-                     "awd_inbound":  0,
-                     "awd_available":  2,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "FW8002PK",
-                     "awd_on_hand":  17,
-                     "awd_inbound":  0,
-                     "awd_available":  16,
-                     "awd_reserved":  1
-                 },
-                 {
-                     "sku":  "KITSTP180-30",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC5025",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC6048",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7065",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7070",
-                     "awd_on_hand":  29,
-                     "awd_inbound":  0,
-                     "awd_available":  28,
-                     "awd_reserved":  1
-                 },
-                 {
-                     "sku":  "MC7070-6",
-                     "awd_on_hand":  25,
-                     "awd_inbound":  0,
-                     "awd_available":  24,
-                     "awd_reserved":  1
-                 },
-                 {
-                     "sku":  "MC7071",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7072",
-                     "awd_on_hand":  503,
-                     "awd_inbound":  0,
-                     "awd_available":  484,
-                     "awd_reserved":  19
-                 },
-                 {
-                     "sku":  "MC7073",
-                     "awd_on_hand":  33,
-                     "awd_inbound":  0,
-                     "awd_available":  31,
-                     "awd_reserved":  2
-                 },
-                 {
-                     "sku":  "MC7090",
-                     "awd_on_hand":  270,
-                     "awd_inbound":  0,
-                     "awd_available":  267,
-                     "awd_reserved":  3
-                 },
-                 {
-                     "sku":  "MC7095",
-                     "awd_on_hand":  46,
-                     "awd_inbound":  0,
-                     "awd_available":  43,
-                     "awd_reserved":  3
-                 },
-                 {
-                     "sku":  "MC7098",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7098-15",
-                     "awd_on_hand":  93,
-                     "awd_inbound":  0,
-                     "awd_available":  89,
-                     "awd_reserved":  4
-                 },
-                 {
-                     "sku":  "MC7099-R",
-                     "awd_on_hand":  60,
-                     "awd_inbound":  10,
-                     "awd_available":  60,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7206-A",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7207",
-                     "awd_on_hand":  1,
-                     "awd_inbound":  0,
-                     "awd_available":  1,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7208",
-                     "awd_on_hand":  21,
-                     "awd_inbound":  0,
-                     "awd_available":  21,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "MC7209",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "OC100",
-                     "awd_on_hand":  27,
-                     "awd_inbound":  0,
-                     "awd_available":  25,
-                     "awd_reserved":  2
-                 },
-                 {
-                     "sku":  "OC100-G",
-                     "awd_on_hand":  178,
-                     "awd_inbound":  0,
-                     "awd_available":  176,
-                     "awd_reserved":  2
-                 },
-                 {
-                     "sku":  "OC200",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "OC300",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "OC300-1",
-                     "awd_on_hand":  162,
-                     "awd_inbound":  0,
-                     "awd_available":  157,
-                     "awd_reserved":  5
-                 },
-                 {
-                     "sku":  "OC600",
-                     "awd_on_hand":  0,
-                     "awd_inbound":  0,
-                     "awd_available":  0,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "SCUPUPOLY72X72",
-                     "awd_on_hand":  6,
-                     "awd_inbound":  0,
-                     "awd_available":  6,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "TDASH12",
-                     "awd_on_hand":  2,
-                     "awd_inbound":  0,
-                     "awd_available":  2,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "TDASH12-100",
-                     "awd_on_hand":  5,
-                     "awd_inbound":  0,
-                     "awd_available":  5,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "WIPEMC7090-1",
-                     "awd_on_hand":  120,
-                     "awd_inbound":  22,
-                     "awd_available":  120,
-                     "awd_reserved":  0
-                 },
-                 {
-                     "sku":  "WIPEMC7098",
-                     "awd_on_hand":  28,
-                     "awd_inbound":  0,
-                     "awd_available":  27,
-                     "awd_reserved":  1
-                 },
-                 {
-                     "sku":  "WIPEMC7098-1",
-                     "awd_on_hand":  90,
-                     "awd_inbound":  43,
-                     "awd_available":  88,
-                     "awd_reserved":  2
-                 }
-             ]
+  "_sample": false,
+  "_synced_at": "2026-12-05T19:01:19+00:00",
+  "rows": [
+    {
+      "sku": "TDASH12",
+      "awd_on_hand": 206,
+      "awd_inbound": 0,
+      "awd_available": 206,
+      "awd_reserved": 0
+    },
+    {
+      "sku": "WIPEMC7090-1",
+      "awd_on_hand": 312,
+      "awd_inbound": 0,
+      "awd_available": 312,
+      "awd_reserved": 0
+    },
+    {
+      "sku": "WIPEMC7098-1",
+      "awd_on_hand": 137,
+      "awd_inbound": 0,
+      "awd_available": 137,
+      "awd_reserved": 0
+    }
+  ]
 }

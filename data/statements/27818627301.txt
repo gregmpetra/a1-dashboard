@@ -1,0 +1,5 @@
+settlement-id	settlement-start-date	settlement-end-date	deposit-date	total-amount	currency	transaction-type	order-id	merchant-order-id	adjustment-id	shipment-id	marketplace-name	amount-type	amount-description	amount	fulfillment-id	posted-date	posted-date-time	order-item-code	merchant-order-item-id	merchant-adjustment-item-id	sku	quantity-purchased	promotion-id
+27818627301	20.10.2026 17:30:29 UTC	17.11.2026 17:30:29 UTC	19.11.2026 17:30:29 UTC	-353.32	MXN																		
+27818627301						other-transaction						other-transaction	Payable to Amazon	-352.70		20.10.2026	20.10.2026 17:30:29 UTC						
+27818627301						other-transaction						other-transaction	Subscription Fee	-353.32		17.11.2026	17.11.2026 00:01:40 UTC						
+27818627301						other-transaction						other-transaction	Successful charge	352.70		20.10.2026	20.10.2026 17:54:21 UTC						

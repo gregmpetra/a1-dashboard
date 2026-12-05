@@ -1,11 +1,12 @@
 {
   "_sample": false,
   "_sample_columns": [],
-  "_synced_at": "2026-12-04T19:32:14+00:00",
+  "_synced_at": "2026-12-05T19:01:19+00:00",
   "_sync": {
     "listings": "ok (32 listings)",
     "catalog": "ok (31 ASINs)",
-    "fees": "ok (13 estimates)"
+    "fees": "ok (13 estimates)",
+    "awd": "ok (3 SKUs)"
   },
   "_sources": {
     "title/status/price": "Listings Items API",
@@ -47,7 +48,7 @@
       "last_cogs": 20.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 59.99,
-      "amazon_fees": 24.88,
+      "amazon_fees": 24.92,
       "fees_source": "realized"
     },
     {
@@ -179,7 +180,7 @@
       "last_cogs": 90.0,
       "cogs_date": "2026-11-16",
       "amazon_price": 138.01,
-      "amazon_fees": 17.01,
+      "amazon_fees": 17.03,
       "fees_source": "realized"
     },
     {
@@ -207,7 +208,7 @@
       "status": [
         "DISCOVERABLE"
       ],
-      "amazon_qty": 1,
+      "amazon_qty": 2,
       "warehouse_qty": null,
       "last_cogs": 21.0,
       "cogs_date": "2026-11-16",
@@ -503,12 +504,12 @@
         "DISCOVERABLE",
         "BUYABLE"
       ],
-      "amazon_qty": 100,
+      "amazon_qty": 96,
       "warehouse_qty": null,
       "last_cogs": 5.5,
       "cogs_date": "2026-11-16",
       "amazon_price": 29.99,
-      "amazon_fees": 18.15,
+      "amazon_fees": 17.85,
       "fees_source": "realized"
     },
     {
@@ -536,12 +537,12 @@
         "DISCOVERABLE",
         "BUYABLE"
       ],
-      "amazon_qty": 214,
+      "amazon_qty": 213,
       "warehouse_qty": null,
       "last_cogs": 4.6,
       "cogs_date": "2026-11-16",
       "amazon_price": 24.99,
-      "amazon_fees": 24.66,
+      "amazon_fees": 24.54,
       "fees_source": "realized"
     }
   ]

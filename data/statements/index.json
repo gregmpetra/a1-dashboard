@@ -1,4 +1,2515 @@
 {
-  "_generated_at": null,
-  "statements": []
+  "_generated_at": "2026-12-05T19:10:46+00:00",
+  "statements": [
+    {
+      "settlement_id": "27479931931",
+      "start": "08.09.2026 17:30:29 UTC",
+      "end": "22.09.2026 17:30:29 UTC",
+      "deposit_date": "24.09.2026 17:30:29 UTC",
+      "currency": "MXN",
+      "payout": -818.64,
+      "buckets": {
+        "sales": 1376.22,
+        "fees": -1691.22,
+        "refunds": 0.0,
+        "promotions": -503.64,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": -0.0,
+      "orders": 1,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1218.3
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Payable to Amazon",
+          "amount": -767.88
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -503.64
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -342.04
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -130.88
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 503.64
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Successful charge",
+          "amount": 767.88
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 872.58
+        }
+      ],
+      "file": "27479931931.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.73b1fa25-4b58-4de7-9901-dafa71ad1b27.T3IHMI2S4BBHME.1118"
+    },
+    {
+      "settlement_id": "28055292741",
+      "start": "2026-11-17 17:32:39 UTC",
+      "end": "2026-12-01 17:32:39 UTC",
+      "deposit_date": "2026-12-03 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 12554.08,
+      "buckets": {
+        "sales": 15742.82,
+        "fees": -3089.29,
+        "refunds": -109.95,
+        "promotions": -1.83,
+        "tax": 0.0,
+        "other": 12.33
+      },
+      "difference": 0.0,
+      "orders": 94,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -2340.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -921.82
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -450.07
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -184.8
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -124.95
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -64.19
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "COMPENSATED_CLAWBACK",
+          "amount": -55.05
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Long Term Storage Fee",
+          "description": "Base fee",
+          "amount": -33.68
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingHB",
+          "amount": -21.09
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -12.75
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.75
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": -1.89
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -1.89
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -1.83
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Adjustment",
+          "amount": -0.7
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": 1.89
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 6.43
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 12.75
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 18.75
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 68.08
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 144.29
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 921.82
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 15598.53
+        }
+      ],
+      "file": "28055292741.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.4e2a741a-f7c2-4a96-be29-9e077dccd596.T3SHZURZS7KR02.1118"
+    },
+    {
+      "settlement_id": "28017653631",
+      "start": "2026-11-12 23:05:44 UTC",
+      "end": "2026-11-26 23:05:44 UTC",
+      "deposit_date": "2026-11-28 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 10698.0,
+      "buckets": {
+        "sales": 13262.83,
+        "fees": -2564.83,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 71,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -1988.55
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -622.13
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -569.29
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 6.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 622.13
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 13255.84
+        }
+      ],
+      "file": "28017653631.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.63c4df61-20f4-4637-9db6-1383964622b5.T3685HOT2S481Q.1118"
+    },
+    {
+      "settlement_id": "27940745091",
+      "start": "2026-11-03 17:32:39 UTC",
+      "end": "2026-11-17 17:32:39 UTC",
+      "deposit_date": "2026-11-19 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 22198.92,
+      "buckets": {
+        "sales": 29528.88,
+        "fees": -7307.71,
+        "refunds": -14.05,
+        "promotions": -60.54,
+        "tax": 0.0,
+        "other": 52.34
+      },
+      "difference": -0.0,
+      "orders": 171,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -4419.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -1587.06
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Inbound Transportation Fee",
+          "amount": -1070.43
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1015.46
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Removal Order: Disposal Fee",
+          "description": "Base fee",
+          "amount": -243.36
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Inventory Storage Fee",
+          "description": "Base fee",
+          "amount": -239.56
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Base fee",
+          "amount": -200.28
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -84.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -55.0
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -34.34
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -29.99
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -23.55
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Shipping label purchase for return",
+          "amount": -12.34
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -11.18
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Removal Order: Return Fee",
+          "description": "Base fee",
+          "amount": -10.04
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -5.54
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -2.1
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -0.9
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 2.1
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 3.44
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 4.5
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "ReturnShipping",
+          "amount": 12.34
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 16.72
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Discount on Fee",
+          "amount": 40.05
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 64.68
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 1587.06
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 29512.16
+        }
+      ],
+      "file": "27940745091.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.1c2addc3-038f-499a-a04d-a62b18d523b4.T276GMUBGFAFG.1118"
+    },
+    {
+      "settlement_id": "27901625231",
+      "start": "2026-10-29 23:05:44 UTC",
+      "end": "2026-11-12 23:05:44 UTC",
+      "deposit_date": "2026-11-14 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 6117.9,
+      "buckets": {
+        "sales": 7455.36,
+        "fees": -1337.46,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 44,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -1118.4
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -409.51
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -219.06
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 409.51
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 7455.36
+        }
+      ],
+      "file": "27901625231.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.1e58141b-381e-42c4-936d-238cdf8c550a.T2FCXG7QTHYZ08.1118"
+    },
+    {
+      "settlement_id": "27819064101",
+      "start": "2026-10-20 17:32:39 UTC",
+      "end": "2026-11-03 17:32:39 UTC",
+      "deposit_date": "2026-11-05 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 26388.42,
+      "buckets": {
+        "sales": 33708.05,
+        "fees": -7090.37,
+        "refunds": -170.69,
+        "promotions": -77.0,
+        "tax": 0.0,
+        "other": 18.43
+      },
+      "difference": -0.0,
+      "orders": 186,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -5045.1
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -1758.17
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1514.54
+        },
+        {
+          "transaction_type": "ServiceFee",
+          "amount_type": "Cost of Advertising",
+          "description": "TransactionTotalAmount",
+          "amount": -459.7
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -204.97
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -77.0
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Shipping label purchase for return",
+          "amount": -46.26
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -42.0
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Long Term Storage Fee",
+          "description": "Base fee",
+          "amount": -16.61
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -13.81
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -13.35
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -5.82
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Adjustment",
+          "amount": 0.01
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 1.39
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": 11.0
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 13.35
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 29.1
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 64.68
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 1758.17
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 33708.05
+        }
+      ],
+      "file": "27819064101.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.e3484c24-65f5-40c5-9f05-e9939c48f18f.T285YHT1HCAI3.1118"
+    },
+    {
+      "settlement_id": "27784090471",
+      "start": "2026-10-15 23:05:44 UTC",
+      "end": "2026-10-29 23:05:44 UTC",
+      "deposit_date": "2026-10-31 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 5266.93,
+      "buckets": {
+        "sales": 6486.44,
+        "fees": -1192.02,
+        "refunds": -27.49,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 44,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -973.05
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -379.75
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -218.97
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -31.24
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -2.84
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -0.94
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 2.84
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 4.69
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": 6.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 379.75
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 6486.44
+        }
+      ],
+      "file": "27784090471.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.4c4364eb-456b-4ed1-9209-889662522b12.T30QIU3DMLBMKP.1118"
+    },
+    {
+      "settlement_id": "27710140411",
+      "start": "2026-10-06 17:32:39 UTC",
+      "end": "2026-10-20 17:32:39 UTC",
+      "deposit_date": "2026-10-22 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 33374.26,
+      "buckets": {
+        "sales": 41353.32,
+        "fees": -8602.29,
+        "refunds": -109.97,
+        "promotions": -127.33,
+        "tax": 0.0,
+        "other": 860.53
+      },
+      "difference": -0.0,
+      "orders": 215,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -6184.43
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -2111.05
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1802.77
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Inventory Storage Fee",
+          "description": "Base fee",
+          "amount": -282.38
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Base fee",
+          "amount": -277.77
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -124.97
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -99.0
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -68.6
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -28.33
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -23.51
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -20.97
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -3.93
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.75
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 2.1
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 3.93
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 18.75
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 28.33
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Discount on Fee",
+          "amount": 56.04
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_LOST",
+          "amount": 62.29
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 130.44
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_DAMAGE",
+          "amount": 667.8
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 2111.05
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 41324.99
+        }
+      ],
+      "file": "27710140411.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.763d2feb-e3a1-4bbe-9b89-30dd175f950e.T1U77PL8ODWBOB.1118"
+    },
+    {
+      "settlement_id": "27670656321",
+      "start": "2026-10-01 23:05:44 UTC",
+      "end": "2026-10-15 23:05:44 UTC",
+      "deposit_date": "2026-10-17 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 11067.39,
+      "buckets": {
+        "sales": 13358.86,
+        "fees": -2191.21,
+        "refunds": -93.27,
+        "promotions": -6.99,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 61,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -2002.95
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -492.33
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -188.26
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -105.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -9.27
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.18
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 6.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 9.27
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 15.9
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 492.33
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 13351.87
+        }
+      ],
+      "file": "27670656321.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.7d0957c8-e246-4b78-9263-e856a4ab218d.T280UOG9FHU26Y.1118"
+    },
+    {
+      "settlement_id": "27589104941",
+      "start": "2026-09-22 17:32:39 UTC",
+      "end": "2026-10-06 17:32:39 UTC",
+      "deposit_date": "2026-10-08 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 27411.5,
+      "buckets": {
+        "sales": 36091.86,
+        "fees": -8326.75,
+        "refunds": -233.17,
+        "promotions": -117.81,
+        "tax": 0.0,
+        "other": -2.63
+      },
+      "difference": -0.0,
+      "orders": 212,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -5395.62
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -2289.9
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -1866.66
+        },
+        {
+          "transaction_type": "ServiceFee",
+          "amount_type": "Cost of Advertising",
+          "description": "TransactionTotalAmount",
+          "amount": -467.35
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -264.97
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -109.99
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Removal Order: Return Fee",
+          "description": "Base fee",
+          "amount": -80.32
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -70.0
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Shipping label purchase for return",
+          "amount": -24.4
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -20.63
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -20.11
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -7.95
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -7.82
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -4.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Shipping",
+          "amount": -0.52
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Adjustment",
+          "amount": -0.02
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "ShippingTax",
+          "amount": 0.52
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 2.06
+        },
+        {
+          "transaction_type": "Other",
+          "amount_type": "Amazon Liquidation",
+          "description": "Base charge",
+          "amount": 7.41
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 12.81
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_LOST",
+          "amount": 14.38
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 20.11
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 39.75
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 1866.66
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 36079.05
+        }
+      ],
+      "file": "27589104941.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.ef390326-4c6b-4329-968d-6d69efc61f51.T3SL78BRUNLUJS.1118"
+    },
+    {
+      "settlement_id": "27554439121",
+      "start": "2026-09-17 23:05:44 UTC",
+      "end": "2026-10-01 23:05:44 UTC",
+      "deposit_date": "2026-10-03 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 7886.31,
+      "buckets": {
+        "sales": 9769.14,
+        "fees": -1789.56,
+        "refunds": -93.27,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 51,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -1465.5
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -534.8
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -324.06
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -105.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -10.28
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.18
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 10.28
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 15.9
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 534.8
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 9769.14
+        }
+      ],
+      "file": "27554439121.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.dbbdbd71-d897-4c4b-ba8c-b39187b5e8c1.T38E9YO4UYKJT0.1118"
+    },
+    {
+      "settlement_id": "27439855251",
+      "start": "2026-09-03 23:05:44 UTC",
+      "end": "2026-09-17 23:05:44 UTC",
+      "deposit_date": "2026-09-19 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 10054.35,
+      "buckets": {
+        "sales": 12712.1,
+        "fees": -2558.18,
+        "refunds": -93.27,
+        "promotions": -6.3,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 66,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -1906.05
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -652.43
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -652.13
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -105.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -8.21
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -6.3
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.18
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 6.3
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 8.21
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 15.9
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 652.43
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 12705.8
+        }
+      ],
+      "file": "27439855251.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.a493f2a9-021a-43d1-a1b5-d0c02e2a8509.T1QO6S3PM14GZ2.1118"
+    },
+    {
+      "settlement_id": "27358243121",
+      "start": "2026-08-25 17:32:39 UTC",
+      "end": "2026-09-08 17:32:39 UTC",
+      "deposit_date": "2026-09-10 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 30592.46,
+      "buckets": {
+        "sales": 39712.34,
+        "fees": -9046.0,
+        "refunds": -93.27,
+        "promotions": -71.69,
+        "tax": 0.0,
+        "other": 91.08
+      },
+      "difference": -0.0,
+      "orders": 216,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -5946.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -1976.93
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1324.0
+        },
+        {
+          "transaction_type": "ServiceFee",
+          "amount_type": "Cost of Advertising",
+          "description": "TransactionTotalAmount",
+          "amount": -500.11
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -394.49
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Base fee",
+          "amount": -385.6
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -324.8
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Inventory Storage Fee",
+          "description": "Base fee",
+          "amount": -283.71
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -105.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -65.99
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Adjustment",
+          "amount": -20.76
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -8.74
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -5.7
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -3.85
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.18
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 8.74
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 9.55
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 15.9
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 39.44
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Discount on Fee",
+          "amount": 77.12
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 111.84
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 1976.93
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 39702.79
+        }
+      ],
+      "file": "27358243121.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.949a0292-fd2b-4d4f-a23d-def0fc3c0286.T2P1IVBRD380AC.1118"
+    },
+    {
+      "settlement_id": "26871224451",
+      "start": "2026-06-30 17:32:39 UTC",
+      "end": "2026-07-14 17:32:39 UTC",
+      "deposit_date": "2026-07-16 17:32:39 UTC",
+      "currency": "USD",
+      "payout": 3115.01,
+      "buckets": {
+        "sales": 7075.23,
+        "fees": -3647.56,
+        "refunds": -198.96,
+        "promotions": -56.04,
+        "tax": -0.0,
+        "other": -57.66
+      },
+      "difference": 0.0,
+      "orders": 79,
+      "lines": [
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Payable to Amazon",
+          "amount": -2719.88
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1514.96
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -1043.95
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -477.27
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -288.59
+        },
+        {
+          "transaction_type": "ServiceFee",
+          "amount_type": "Cost of Advertising",
+          "description": "TransactionTotalAmount",
+          "amount": -254.64
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Storage Fee",
+          "description": "Base fee",
+          "amount": -252.33
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -239.96
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -180.6
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "FBA Inventory Storage Fee",
+          "description": "Base fee",
+          "amount": -128.6
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "COMPENSATED_CLAWBACK",
+          "amount": -70.32
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -33.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -23.04
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -18.26
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Shipping label purchase for return",
+          "amount": -12.2
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -7.2
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": -5.3
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Adjustment",
+          "amount": -3.76
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "ShippingTax",
+          "amount": -0.44
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Shipping",
+          "amount": 0.44
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": 5.3
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 7.62
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "ReturnShipping",
+          "amount": 12.2
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 18.26
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_DAMAGE",
+          "amount": 21.0
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Discount on Fee",
+          "amount": 23.1
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 30.03
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 36.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 477.27
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Successful charge",
+          "amount": 2719.88
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 7045.2
+        }
+      ],
+      "file": "26871224451.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.8c8908e1-5c98-4be7-b0ad-3216bfb6241a.T1Z74JAC2DJB7V.1118"
+    },
+    {
+      "settlement_id": "26828956041",
+      "start": "2026-06-25 23:05:44 UTC",
+      "end": "2026-07-09 23:05:44 UTC",
+      "deposit_date": "2026-07-11 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 842.4,
+      "buckets": {
+        "sales": 1438.67,
+        "fees": -596.27,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": -0.0,
+      "orders": 10,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -385.73
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -210.54
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -79.63
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 79.63
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 1438.67
+        }
+      ],
+      "file": "26828956041.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.f46bc017-3212-4c30-a11b-97fe9eb7c1bc.T2S1SO80D8RWJ4.1118"
+    },
+    {
+      "settlement_id": "26745257701",
+      "start": "2026-06-16 17:32:40 UTC",
+      "end": "2026-06-30 17:32:39 UTC",
+      "deposit_date": "2026-07-02 17:32:39 UTC",
+      "currency": "USD",
+      "payout": -2719.88,
+      "buckets": {
+        "sales": 3766.81,
+        "fees": -6302.85,
+        "refunds": -105.54,
+        "promotions": -6.42,
+        "tax": 0.0,
+        "other": -71.88
+      },
+      "difference": 0.0,
+      "orders": 77,
+      "lines": [
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Processing Fee",
+          "description": "Base fee",
+          "amount": -3434.2
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -858.3
+        },
+        {
+          "transaction_type": "FBAFees",
+          "amount_type": "AWD Transportation Fee",
+          "description": "Base fee",
+          "amount": -678.19
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Inbound Transportation Fee",
+          "amount": -671.4
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -554.84
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -227.26
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -119.94
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "FBA Inbound Placement Service Fee",
+          "amount": -73.8
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "COMPENSATED_CLAWBACK",
+          "amount": -47.7
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "RemovalComplete",
+          "amount": -34.11
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -22.84
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "StorageRenewalBilling",
+          "amount": -17.33
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -11.47
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -9.28
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -6.42
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -3.6
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": -2.29
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Shipping",
+          "amount": -0.58
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "ShippingTax",
+          "amount": 0.58
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": 2.29
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 11.47
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_DAMAGE",
+          "amount": 12.56
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_LOST",
+          "amount": 14.7
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 15.7
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 18.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 227.26
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 3751.11
+        }
+      ],
+      "file": "26745257701.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.e0470bfb-727d-4cfc-b70e-4ca412303da1.TTKWNMECJD4N0.1118"
+    },
+    {
+      "settlement_id": "26706375971",
+      "start": "2026-06-11 23:05:44 UTC",
+      "end": "2026-06-25 23:05:44 UTC",
+      "deposit_date": "2026-06-27 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 919.81,
+      "buckets": {
+        "sales": 1557.82,
+        "fees": -574.22,
+        "refunds": -52.79,
+        "promotions": -11.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": -0.0,
+      "orders": 13,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -347.47
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -226.75
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -67.85
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -59.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -11.0
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -4.95
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -1.8
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 4.95
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 9.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 67.85
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 1557.82
+        }
+      ],
+      "file": "26706375971.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.7928e428-c76f-4b51-905d-cc72860ea2ae.TAEMCJN7S9E3L.1118"
+    },
+    {
+      "settlement_id": "26623486831",
+      "start": "2026-06-02 17:32:40 UTC",
+      "end": "2026-06-16 17:32:40 UTC",
+      "deposit_date": "2026-06-18 17:32:40 UTC",
+      "currency": "USD",
+      "payout": 1460.3,
+      "buckets": {
+        "sales": 4158.45,
+        "fees": -2671.3,
+        "refunds": -17.59,
+        "promotions": -38.13,
+        "tax": 0.0,
+        "other": 28.87
+      },
+      "difference": 0.0,
+      "orders": 98,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1183.12
+        },
+        {
+          "transaction_type": "ServiceFee",
+          "amount_type": "Cost of Advertising",
+          "description": "TransactionTotalAmount",
+          "amount": -703.42
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -606.79
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -316.08
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Storage Fee",
+          "amount": -173.6
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -27.13
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": -19.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -11.0
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "COMPENSATED_CLAWBACK",
+          "amount": -7.62
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -5.58
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": -1.25
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "RefundCommission",
+          "amount": -0.6
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemPrice",
+          "description": "ShippingTax",
+          "amount": -0.58
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Shipping",
+          "amount": 0.58
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Fee Adjustment",
+          "amount": 1.21
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": 1.25
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": 3.0
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_DAMAGE",
+          "amount": 6.28
+        },
+        {
+          "transaction_type": "Refund",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": 6.99
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "WAREHOUSE_LOST",
+          "amount": 7.35
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "FBA Inventory Reimbursement",
+          "description": "REVERSAL_REIMBURSEMENT",
+          "amount": 22.86
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 32.71
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 316.08
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 4125.74
+        }
+      ],
+      "file": "26623486831.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.f6e7645e-897b-4d34-aae8-e3e56f7bfc92.T3V4N0JD9CDFYJ.1118"
+    },
+    {
+      "settlement_id": "26581240691",
+      "start": "2026-05-28 23:05:44 UTC",
+      "end": "2026-06-11 23:05:44 UTC",
+      "deposit_date": "2026-06-13 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 1515.88,
+      "buckets": {
+        "sales": 2506.62,
+        "fees": -979.74,
+        "refunds": 0.0,
+        "promotions": -11.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 19,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -615.23
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -364.51
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -173.22
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Principal",
+          "amount": -11.0
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 173.22
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 2506.62
+        }
+      ],
+      "file": "26581240691.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.83234152-53e8-4a9d-8ed9-b1432b19d4b2.T1TBBDR4NWBFAA.1118"
+    },
+    {
+      "settlement_id": "26459706961",
+      "start": "2026-05-14 23:05:44 UTC",
+      "end": "2026-05-28 23:05:44 UTC",
+      "deposit_date": "2026-05-30 23:05:44 UTC",
+      "currency": "USD",
+      "payout": 942.66,
+      "buckets": {
+        "sales": 1580.39,
+        "fees": -630.74,
+        "refunds": 0.0,
+        "promotions": -6.99,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": -0.0,
+      "orders": 12,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -385.72
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -234.45
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Principal",
+          "amount": -134.52
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "ShippingChargeback",
+          "amount": -10.57
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "Promotion",
+          "description": "Shipping",
+          "amount": -6.99
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemWithheldTax",
+          "description": "MarketplaceFacilitatorTax-Shipping",
+          "amount": -0.38
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "ShippingTax",
+          "amount": 0.38
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Shipping",
+          "amount": 17.56
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Tax",
+          "amount": 134.52
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 1562.83
+        }
+      ],
+      "file": "26459706961.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.d6973fd5-15ef-4985-880e-c35e92095794.T1YY892NX4UUDW.1118"
+    },
+    {
+      "settlement_id": "27709985411",
+      "start": "06.10.2026 17:30:29 UTC",
+      "end": "20.10.2026 17:30:29 UTC",
+      "deposit_date": "22.10.2026 17:30:29 UTC",
+      "currency": "MXN",
+      "payout": -352.7,
+      "buckets": {
+        "sales": 0.0,
+        "fees": -352.7,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 0,
+      "lines": [
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Payable to Amazon",
+          "amount": -635.47
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -352.7
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Successful charge",
+          "amount": 635.47
+        }
+      ],
+      "file": "27709985411.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.fbf78a29-bb2b-4aab-a1eb-eb46e6c251ee.T1896O5NEW4H3F.1118"
+    },
+    {
+      "settlement_id": "27818627301",
+      "start": "20.10.2026 17:30:29 UTC",
+      "end": "17.11.2026 17:30:29 UTC",
+      "deposit_date": "19.11.2026 17:30:29 UTC",
+      "currency": "MXN",
+      "payout": -353.32,
+      "buckets": {
+        "sales": 0.0,
+        "fees": -353.32,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": 0.0,
+      "orders": 0,
+      "lines": [
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Subscription Fee",
+          "amount": -353.32
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Payable to Amazon",
+          "amount": -352.7
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Successful charge",
+          "amount": 352.7
+        }
+      ],
+      "file": "27818627301.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.4a4383b1-0bc8-4cd7-baa8-bdebf0296d51.T22VUC0IPC8LP4.1118"
+    },
+    {
+      "settlement_id": "27589402951",
+      "start": "22.09.2026 17:30:29 UTC",
+      "end": "06.10.2026 17:30:29 UTC",
+      "deposit_date": "08.10.2026 17:30:29 UTC",
+      "currency": "MXN",
+      "payout": -635.47,
+      "buckets": {
+        "sales": 1163.44,
+        "fees": -1798.91,
+        "refunds": 0.0,
+        "promotions": 0.0,
+        "tax": 0.0,
+        "other": 0.0
+      },
+      "difference": -0.0,
+      "orders": 1,
+      "lines": [
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "FBAPerUnitFulfillmentFee",
+          "amount": -1624.4
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Payable to Amazon",
+          "amount": -818.64
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemFees",
+          "description": "Commission",
+          "amount": -174.51
+        },
+        {
+          "transaction_type": "other-transaction",
+          "amount_type": "other-transaction",
+          "description": "Successful charge",
+          "amount": 818.64
+        },
+        {
+          "transaction_type": "Order",
+          "amount_type": "ItemPrice",
+          "description": "Principal",
+          "amount": 1163.44
+        }
+      ],
+      "file": "27589402951.txt",
+      "report_document_id": "amzn1.spdoc.1.4.na.0c77ab17-9776-4c87-b22f-0e74cba2ee0d.T2FRRRYN109D4M.1118"
+    }
+  ]
 }
